@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAT Practice Hub</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b4fd8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SAT Hub"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b4fd8'/%3E%3Ctext x='32' y='33' font-family='Arial,sans-serif' font-weight='800' font-size='21' text-anchor='middle' fill='white'%3ESAT%3C/text%3E%3Cpath d='M16 46l9 8 23-14' fill='none' stroke='%23ffd23f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="claude:search" content="SAT practice hub with six sections: English College Board questions, Math College Board questions, Bluebook tests 4 to 11, additional practice tests and questions (with December 2026 first), full-length exams, and a vocabulary site.">
+<script>try{var t=localStorage.getItem('sat_theme');if(!t){var o=localStorage.getItem('hub_th');t=o==='dark'?'dark':'bluebook'}document.documentElement.dataset.th=t}catch(e){document.documentElement.dataset.th='bluebook'}</script>
+<style>
+:root{--bg:#f4f6fb;--ink:#111827;--mut:#5b6475;--card:#fff;--line:#c9cfdd;--navy:#1b2262;--act:#1d4ed8;--soft:#e3ecff;--ok:#146c36}
+:root[data-th=paper]{--bg:#f5efdc;--ink:#14212b;--mut:#52606b;--card:#fcf7ea;--line:#cdbf9b;--navy:#17577e;--act:#7a4a12;--soft:#efe5c9}
+:root[data-th=dark]{--bg:#12141c;--ink:#e9ebf3;--mut:#a7adc0;--card:#1a1d29;--line:#3d4357;--navy:#0d3c5c;--act:#7aa2ff;--soft:#1f2a45;--ok:#6fd69a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:28px 20px}header .in{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+h1{margin:0;font-size:30px;letter-spacing:.01em}header p{margin:6px 0 0;opacity:.85;max-width:60ch}
+.logo{flex:none;border-radius:14px}.sp{flex:1}.seg{display:flex;border:2px solid #fff}.seg button{border:0;background:transparent;color:#fff;padding:8px 14px;font:700 12px monospace;cursor:pointer;letter-spacing:.04em}.seg button+button{border-left:2px solid #fff}.seg button[aria-pressed=true]{background:#fff;color:var(--navy)}.seg button:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+main{max-width:1100px;margin:auto;padding:26px 20px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+a.card,div.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:2px solid var(--line);padding:20px;text-decoration:none;color:inherit;position:relative;min-height:210px}
+a.card:hover{border-color:var(--act);box-shadow:6px 6px 0 var(--soft)}a.card:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.no{font:700 12px monospace;color:var(--mut)}h2{margin:0;font-size:21px}.card p{margin:0;color:var(--mut);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.tag{font:700 11px monospace;border:1.5px solid var(--line);padding:2px 8px;color:var(--ink)}
+.go{font:700 13px monospace;color:var(--act);margin-top:4px}.soon{opacity:.72;border-style:dashed}.badge{position:absolute;top:14px;right:14px;font:700 11px monospace;background:var(--soft);padding:3px 8px;border:1.5px solid var(--line)}
+h3{margin:34px 0 10px;font-size:15px;font-family:monospace;letter-spacing:.04em;color:var(--mut)}
+.later{display:flex;flex-wrap:wrap;gap:10px}.later span{border:2px dashed var(--line);padding:8px 14px;color:var(--mut)}
+.dash{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-bottom:26px}.pn{background:var(--card);border:2px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px}.pn h2{font-size:17px}.pn p{margin:0;font-size:14px;color:var(--mut)}.big{font:700 34px monospace}.bar{height:12px;background:var(--soft);border:1.5px solid var(--line)}.bar i{display:block;height:100%;background:var(--act)}.pn input[type=text],.pn input[type=number]{font:inherit;padding:7px 9px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}.bt{font:700 12px monospace;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:7px 12px;cursor:pointer;letter-spacing:.03em;text-decoration:none;display:inline-block}.bt.p{background:var(--act);border-color:var(--act);color:#fff}.pn ul{margin:0;padding-left:18px;font-size:14px}.pn li{margin:3px 0}.pn a{color:var(--act)}.rl{max-height:190px;overflow:auto;font-size:13px;border:1.5px solid var(--line);padding:6px 8px}.rl div{border-bottom:1px solid var(--line);padding:4px 0}.row2{display:flex;gap:8px;flex-wrap:wrap}
+.strip{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;border:2px solid var(--line);background:var(--card);padding:7px 14px;margin-bottom:10px;font-size:14px}.strip .big2{font:700 17px monospace}.strip .mb{width:130px;height:10px;background:var(--soft);border:1.5px solid var(--line)}.strip .mb i{display:block;height:100%;background:var(--act)}.mut2{color:var(--mut);font-size:13px}.strip input{font:inherit;padding:2px 6px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.tb{font:700 12px monospace;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:4px 10px;cursor:pointer;letter-spacing:.03em}.tb:hover{border-color:var(--act)}.tb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tpp{border:2px solid var(--line);background:var(--card);padding:14px;margin-bottom:16px;font-size:14px}.tpp p{margin:6px 0}.tpp[hidden]{display:none}.tpp ul{margin:6px 0;padding-inline-start:20px}.note{margin-top:26px;border:2px solid var(--line);background:var(--card);padding:14px 18px;color:var(--mut);font-size:14px}
+</style></head><body>
+<header><div class="in"><svg class="logo" width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="3" y="3" width="58" height="58" rx="11" fill="#1b4fd8"/><text x="32" y="33" font-family="Arial,sans-serif" font-weight="800" font-size="21" text-anchor="middle" fill="#fff">SAT</text><path d="M16 46l9 8 23-14" fill="none" stroke="#ffd23f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>SAT Practice Hub</h1><p>Six places to practise. Each one is a full site of its own. Your progress is saved in this browser. The theme you choose here is used everywhere.</p></div><span class="sp"></span><div class="seg" id="thm" role="group" aria-label="Theme"><button data-t="bluebook" aria-pressed="false">BLUEBOOK</button><button data-t="paper" aria-pressed="false">PAPER</button><button data-t="dark" aria-pressed="false">DARK</button></div></div></header>
+<main>
+<div class="strip" id="dash"><b>Today</b><span class="big2" id="d_today">0</span><span class="mb"><i id="d_bar" style="width:0%"></i></span><span id="d_goalt" class="mut2"></span><span id="d_streak" class="mut2"></span><label class="mut2">Goal <input type="number" id="d_goal" min="1" max="500" style="width:64px"></label></div>
+<div class="tools" id="tools"><span class="mut2">Tools:</span><button class="tb" data-t="weak" aria-pressed="false">Weak skills</button><button class="tb" data-t="find" aria-pressed="false">Find by ID</button><button class="tb" data-t="marks" aria-pressed="false">Marked questions</button><button class="tb" data-t="bk" aria-pressed="false">Backup</button><button class="tb" data-t="rep" aria-pressed="false">Reports</button></div>
+<div class="tpp" id="tp_weak" hidden><div id="d_weak"><p>Loading...</p></div></div>
+<div class="tpp" id="tp_find" hidden><input type="text" id="s_in" placeholder="For example 8339793c, or Test 5 M1 12, or dus3-m1-5" aria-label="Question ID"><div class="row2"><button class="bt p" id="s_go">FIND</button></div><div id="s_out"></div><p>You can type a College Board ID, "Test 5 RW1 12" (RW1, RW2, M1, M2) for Bluebook tests, or an ID of an additional practice test question.</p></div>
+<div class="tpp" id="tp_marks" hidden><div id="d_marks"></div></div>
+<div class="tpp" id="tp_bk" hidden><p>One file with all your progress from every section (English, Math, Bluebook, Additional practice tests, Exams, Vocabulary). Keep it safe. Use it before you clear the browser or move to a new address.</p><div class="row2"><button class="bt p" id="b_dl">DOWNLOAD BACKUP</button><label class="bt">RESTORE BACKUP<input type="file" id="b_up" accept=".json" style="display:none"></label></div><p id="b_msg"></p></div>
+<div class="tpp" id="tp_rep" hidden><div id="d_rep"></div></div>
+<div class="grid">
+<a class="card" href="cbe/index.html"><span class="no">1</span><h2>English: College Board questions</h2><p>2,047 Reading and Writing questions in the College Board question-bank style. Pick skills and levels, practise or take a timed set, and see why every choice is right or wrong. Tables, graphs and underlined parts are shown as in the real question.</p><div class="tags"><span class="tag">2,047 QUESTIONS</span><span class="tag">938 EXCLUDED</span><span class="tag">PRACTICE + TEST</span></div><span class="go">OPEN &#8594;</span></a>
+<a class="card" href="cbm/index.html"><span class="no">2</span><h2>Math: College Board questions</h2><p>2,128 Math questions with the official explanations. Answer by choice or by typing. A Desmos calculator and the formula sheet are always one tap away. Filter by topic and level, or practise only the Excluded questions.</p><div class="tags"><span class="tag">2,128 QUESTIONS</span><span class="tag">1,165 EXCLUDED</span><span class="tag">TYPED ANSWERS</span></div><span class="go">OPEN &#8594;</span></a>
+<a class="card" href="bluebook.html"><span class="no">3</span><h2>Bluebook tests 4 to 11</h2><p>The 8 official paper practice tests (Test 1 to 3 are the paper SAT). 960 questions with answers and explanations. Take a full test or one module, or practise from the question bank. Shows which questions are also in the College Board banks.</p><div class="tags"><span class="tag">8 TESTS</span><span class="tag">960 QUESTIONS</span><span class="tag">EXPLANATIONS</span></div><span class="go">OPEN &#8594;</span></a>
+<a class="card" href="papers.html"><span class="no">4</span><h2>Additional practice tests and questions</h2><p>167 tests with the newest first (December 2026, then November 2026 and older), 15,221 questions, 10,317 different ones. Take any test, or use "Additional questions" to build your own sets by type and level.</p><div class="tags"><span class="tag">167 TESTS</span><span class="tag">10,317 DIFFERENT QUESTIONS</span><span class="tag">DECEMBER 2026 FIRST</span></div><span class="go">OPEN &#8594;</span></a>
+<a class="card" href="exams.html"><span class="no">5</span><h2>24 full-length exams</h2><p>Real exam structure: Module 1, then an easier or harder Module 2 chosen by your score. Exam 1 is your reference test. Exams 2 to 20 are built from the additional practice tests and Exams 21 to 24 from the December 2026 tests, with no question used twice.</p><div class="tags"><span class="tag">24 EXAMS</span><span class="tag">ADAPTIVE MODULE 2</span><span class="tag">EXAMS 21-24: DECEMBER 2026</span></div><span class="go">OPEN &#8594;</span></a>
+<a class="card" href="vocab/index.html"><span class="no">6</span><h2>Vocabulary</h2><p>VocabVault: daily words, your own notebook, flashcards and revision. Each word links to reading questions that use it. The AI helper tries Gemini first and switches to Claude and others by itself.</p><div class="tags"><span class="tag">NOTEBOOK</span><span class="tag">FLASHCARDS</span><span class="tag">REVISION</span></div><span class="go">OPEN &#8594;</span></a>
+</div>
+<div class="note"><b>What Excluded means.</b> On the College Board website you can switch on "Exclude active questions". The questions left are the Excluded ones: they are not used in the Bluebook practice tests. Use them when you want fresh questions.</div>
+<h3>IDEAS FOR LATER</h3><div class="later"><span>Reading books</span><span>Newspaper articles</span></div>
+</main>
+<script>
+(function(){var bs=document.querySelectorAll('#thm button');function mark(){var c=document.documentElement.dataset.th;bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===c))})}mark();
+bs.forEach(function(b){b.onclick=function(){var t=b.dataset.t;document.documentElement.dataset.th=t;try{localStorage.setItem('sat_theme',t)}catch(e){}mark()}})})();
+</script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function J(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function dayKey(t){var d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+/* answers from every bank: [timestamp, correct, bankKey] */
+function events(){
+  var ev=[];
+  ['cbe_att','cbm_att'].forEach(function(k){J(k,[]).forEach(function(x){if(x[1]===1||x[1]===0)ev.push([x[3],x[1],k.slice(0,3)])})});
+  var pp=J('satpp1',null);if(pp&&pp.log)pp.log.forEach(function(x){ev.push([x.t,x.k?1:0,'pp'])});
+  ['satdec1','satbb1'].forEach(function(k){var s=J(k,null);if(s&&s.log)s.log.forEach(function(x){if(x.m!=='test'||true)ev.push([x.t,x.c?1:0,k])})});
+  var seen={};return ev.filter(function(e){var k=e[0]+'|'+e[1];if(seen[k])return false;seen[k]=1;return true});
+}
+function today(){
+  var ev=events(),cnt={};ev.forEach(function(e){if(!e[0])return;var k=dayKey(e[0]);cnt[k]=(cnt[k]||0)+1});
+  var goal=+localStorage.getItem('sat_goal')||20;$('d_goal').value=goal;
+  var n=cnt[dayKey(Date.now())]||0;$('d_today').textContent=n+' / '+goal;
+  $('d_bar').style.width=Math.min(100,100*n/goal)+'%';
+  $('d_goalt').textContent=n>=goal?'Goal reached today. Well done.':(goal-n)+' more questions to reach your goal today';
+  var st=0,d=new Date();if(!cnt[dayKey(d)])d.setDate(d.getDate()-1);
+  while(cnt[dayKey(d)]){st++;d.setDate(d.getDate()-1)}
+  $('d_streak').textContent=st?'Streak: '+st+(st==1?' day':' days')+' in a row (at least 1 question each day).':'No streak yet. Answer 1 question today to start one.';
+  $('d_goal').onchange=function(){var g=Math.max(1,Math.min(500,+this.value||20));try{localStorage.setItem('sat_goal',g)}catch(e){}today()};
+}
+var SKJ=null,LNK=null;
+function weak(){
+  fetch('skills.json').then(function(r){return r.json()}).then(function(sk){
+    SKJ=sk;var out='';
+    [['cbe_att','e','English','cbe/index.html','en'],['cbm_att','m','Math','cbm/index.html','mn']].forEach(function(b){
+      var last={};J(b[0],[]).forEach(function(x){if(x[1]===1||x[1]===0)last[x[0]]=x[1]});
+      var by={};Object.keys(last).forEach(function(id){var k=sk[b[1]][id];if(!k)return;by[k]=by[k]||[0,0];by[k][0]++;by[k][1]+=last[id]});
+      var arr=Object.keys(by).filter(function(k){return by[k][0]>=5}).sort(function(a,c){return by[a][1]/by[a][0]-by[c][1]/by[c][0]}).slice(0,3);
+      out+='<p><b>'+b[2]+'</b></p>';
+      if(!arr.length)out+='<p>Answer at least 5 questions in a skill and it will show here.</p>';
+      else{out+='<ul>'+arr.map(function(k){return '<li>'+esc(sk[b[4]][k])+': '+by[k][1]+' of '+by[k][0]+' right</li>'}).join('')+'</ul><a class="bt p" href="'+b[3]+'#skills='+arr.join(',')+'">PRACTISE THESE '+arr.length+'</a>'}
+    });
+    $('d_weak').innerHTML=out;
+  }).catch(function(){$('d_weak').innerHTML='<p>Could not load.</p>'});
+}
+function marks(){
+  var h='';var me=J('cbe_marks',[]),mm=J('cbm_marks',[]);
+  function links(a,mk){var L=a.slice(0,12).map(function(id){return '<a href="'+mk(id)+'">'+esc(id)+'</a>'}).join(', ');return L+(a.length>12?' ... (+'+(a.length-12)+')':'')}
+  function line(name,a,mk,more){return '<p><b>'+name+':</b> '+a.length+(a.length?'<br>'+links(a,mk):'')+(more&&a.length?'<br><a href="'+more[0]+'">'+more[1]+'</a>':'')+'</p>'}
+  h+=line('English',me,function(id){return 'cbe/index.html#q='+encodeURIComponent(id)});
+  h+=line('Math',mm,function(id){return 'cbm/index.html#q='+encodeURIComponent(id)});
+  var pp=J('satpp1',null),ps=[];if(pp&&pp.sv)ps=Object.keys(pp.sv).filter(function(k){return pp.sv[k]});
+  h+=line('Additional practice tests (saved)',ps,function(id){return 'papers.html#q='+encodeURIComponent(id)},['papers.html#mistakes','Open the saved list and practise them']);
+  var b=J('satbb1',null),bm=[];if(b&&b.marks)bm=Object.keys(b.marks).filter(function(k){return b.marks[k]});
+  h+=line('Bluebook',bm,function(id){return 'bluebook.html#/q/'+encodeURIComponent(id)},['bluebook.html','Open Bluebook tests']);
+  $('d_marks').innerHTML=h;
+}
+function find(){
+  var v=$('s_in').value.trim(),o=[];if(!v){$('s_out').innerHTML='';return}
+  var low=v.toLowerCase();
+  function show(){$('s_out').innerHTML=o.length?'<ul>'+o.join('')+'</ul>':'<p>No question found with that ID.</p>'}
+  var m=low.match(/^(?:test|t)?\s*(\d{1,2})[\s,.:|\-_]*(rw1|rw2|m1|m2)[\s,.:|\-_]*q?(\d{1,2})$/);
+  var mf=v.match(/^([A-Za-z0-9]+):(rw1|rw2|m1|m2)_(\d+)$/i);
+  Promise.all([fetch('skills.json').then(function(r){return r.json()}),fetch('link.json').then(function(r){return r.json()})]).then(function(rs){
+    var sk=rs[0],lk=rs[1];
+    if(sk.e[v]||sk.e[low]){var id=sk.e[v]?v:low;o.push('<li><a href="cbe/index.html#q='+id+'">English bank: '+esc(id)+'</a> ('+esc(sk.en[sk.e[id]])+')'+(lk.b&&lk.b[id]?' also in <a href="bluebook.html#/q/'+encodeURIComponent(lk.b[id].join('|'))+'">Bluebook Test '+lk.b[id][0]+'</a>':'')+'</li>')}
+    if(sk.m[v]||sk.m[low]){var id2=sk.m[v]?v:low;o.push('<li><a href="cbm/index.html#q='+id2+'">Math bank: '+esc(id2)+'</a> ('+esc(sk.mn[sk.m[id2]])+')'+(lk.b&&lk.b[id2]?' also in <a href="bluebook.html#/q/'+encodeURIComponent(lk.b[id2].join('|'))+'">Bluebook Test '+lk.b[id2][0]+'</a>':'')+'</li>')}
+    if(m){var t=+m[1],mod=m[2],n=+m[3];if(t>=4&&t<=11){o.push('<li><a href="bluebook.html#/q/'+encodeURIComponent(t+'|'+mod+'|'+n)+'">Bluebook Test '+t+', '+mod.toUpperCase()+', question '+n+'</a></li>')}}
+    if(mf){var mod2=mf[2].toLowerCase(),nid='d'+mf[1].toLowerCase()+'-'+(mod2.slice(0,2)=='rw'?'r'+mod2[2]:mod2)+'-'+mf[3];o.push('<li><a href="papers.html#q='+nid+'">Additional practice tests (December): '+esc(nid)+'</a></li>')}
+    if(/^[a-z]+\d*-[rm]\d-\d+$/i.test(v)){o.push('<li><a href="papers.html#q='+encodeURIComponent(v.toLowerCase())+'">Additional practice tests: '+esc(v.toLowerCase())+'</a> (if this ID exists)</li>')}
+    show();
+  }).catch(function(){$('s_out').innerHTML='<p>Could not load the index.</p>'});
+}
+function reports(){
+  var a=J('sat_reports',[]);var h='';
+  if(!a.length)h='<p>No reports yet. On any question page, press "Report a problem" (bottom left).</p>';
+  else{h='<div class="rl">'+a.slice().reverse().map(function(r){return '<div><b>'+esc(r.page)+(r.q?' · '+esc(r.q):'')+'</b> <span style="color:var(--mut)">'+new Date(r.t).toLocaleDateString()+'</span><br>'+esc(r.note)+'</div>'}).join('')+'</div><div class="row2"><button class="bt p" id="r_cp">COPY ALL</button><button class="bt" id="r_cl">CLEAR</button></div><p id="r_msg"></p>'}
+  $('d_rep').innerHTML=h;
+  if($('r_cp'))$('r_cp').onclick=function(){var t=a.map(function(r){return r.page+(r.q?' | '+r.q:'')+' | '+new Date(r.t).toLocaleString()+'\n'+r.note}).join('\n\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('r_msg').textContent='Copied. You can paste it to Claude.'}).catch(function(){prompt('Copy this text:',t)})};
+  if($('r_cl'))$('r_cl').onclick=function(){if(confirm('Delete all saved reports?')){try{localStorage.removeItem('sat_reports')}catch(e){}reports()}};
+}
+function keysAll(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(cbe_|cbm_|satpp1|satdec1|satbb1|vocabvault|sat_)/.test(k))o[k]=localStorage.getItem(k)}return o}
+$('b_dl').onclick=function(){var o=keysAll(),n=Object.keys(o).length;if(!n){$('b_msg').textContent='Nothing to back up yet.';return}
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'sat-practice-hub',v:1,saved:new Date().toISOString(),keys:o})],{type:'application/json'}));a.download='sat-practice-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();$('b_msg').textContent='Backup file downloaded ('+n+' parts).'};
+$('b_up').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o.app!=='sat-practice-hub'||!o.keys)throw 0;var n=Object.keys(o.keys).length;if(!confirm('Restore '+n+' parts from this backup? This replaces the progress saved in this browser for those parts.'))return;Object.keys(o.keys).forEach(function(k){if(/^(cbe_|cbm_|satpp1|satdec1|satbb1|vocabvault|sat_)/.test(k))localStorage.setItem(k,o.keys[k])});$('b_msg').textContent='Restored. Reloading...';setTimeout(function(){location.reload()},700)}catch(e){$('b_msg').textContent='This file is not a backup from this site.'}};r.readAsText(f)};
+$('s_go').onclick=find;$('s_in').onkeydown=function(e){if(e.key==='Enter')find()};
+(function(){var bs=document.querySelectorAll('.tb');bs.forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';bs.forEach(function(x){x.setAttribute('aria-pressed','false')});document.querySelectorAll('.tpp').forEach(function(p){p.hidden=true});if(!on){b.setAttribute('aria-pressed','true');$('tp_'+b.dataset.t).hidden=false}}})})();
+today();weak();marks();reports();
+addEventListener('focus',function(){today();marks();reports()});
+})();
+</script><script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script><script src="report.js"></script></body></html>
