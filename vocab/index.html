@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VocabVault - SAT, IELTS & Spoken English Mastery</title>
+    
+    <!-- Google Fonts: Fraunces, IBM Plex Sans, and Noto Nastaliq Urdu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400&display=swap" rel="stylesheet">
+    <style>
+        /* Theme Variables: Default Paper Desk */
+        :root {
+            --bg-color: #f4f0e6;
+            --surface-color: #faf7f0;
+            --surface-card: #fffdf9;
+            --border-color: #2c2925;
+            --border-light: #dcd6cb;
+            --text-main: #1f1d1a;
+            --text-muted: #6b655b;
+            --accent-primary: #1e3a34;
+            --accent-hover: #142823;
+            --accent-green: #275231;
+            --accent-red: #8b2626;
+            --mark-bg: #1e3a34;
+            --mark-text: #ffffff;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+            --font-urdu: 'Noto Nastaliq Urdu', serif;
+            --shadow-hard: 3px 3px 0px #2c2925;
+            --grid-line: rgba(44, 41, 37, 0.055);
+        }
+
+        /* Bluebook SAT Theme */
+        [data-theme="bluebook"] {
+            --bg-color: #f1f5f9;
+            --surface-color: #ffffff;
+            --surface-card: #f8fafc;
+            --border-color: #0f172a;
+            --border-light: #cbd5e1;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent-primary: #1d4ed8;
+            --accent-hover: #1e40af;
+            --accent-green: #15803d;
+            --accent-red: #b91c1c;
+            --mark-bg: #1d4ed8;
+            --mark-text: #ffffff;
+            --shadow-hard: 3px 3px 0px #0f172a;
+            --grid-line: rgba(15, 23, 42, 0.04);
+        }
+
+        /* Dark Mode Theme */
+        [data-theme="dark"] {
+            --bg-color: #0b1120;
+            --surface-color: #131c31;
+            --surface-card: #1e293b;
+            --border-color: #38bdf8;
+            --border-light: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-primary: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --accent-green: #4ade80;
+            --accent-red: #f87171;
+            --mark-bg: #38bdf8;
+            --mark-text: #0b1120;
+            --shadow-hard: 3px 3px 0px #38bdf8;
+            --grid-line: rgba(56, 189, 248, 0.045);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 24px 24px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 265px 1fr;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 960px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+            aside {
+                position: relative !important;
+                height: auto !important;
+                border-right: none !important;
+                border-bottom: 2px solid var(--border-color);
+            }
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            background-color: var(--surface-color);
+            border-right: 2px solid var(--border-color);
+            padding: 22px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 50;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 26px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            background-color: var(--accent-primary);
+            color: var(--mark-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.35rem;
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard);
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .brand-title h1 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .brand-title span {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .nav-section {
+            margin-bottom: 22px;
+        }
+
+        .nav-title {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            font-weight: 700;
+            padding-left: 6px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 4px;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.92rem;
+            border: 2px solid transparent;
+            transition: all 0.15s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .nav-link:hover {
+            background-color: var(--surface-card);
+            border-color: var(--border-light);
+        }
+
+        .nav-link.active {
+            background-color: var(--surface-card);
+            border-color: var(--border-color);
+            box-shadow: var(--shadow-hard);
+            font-weight: 600;
+        }
+
+        .nav-badge {
+            background-color: var(--accent-primary);
+            color: var(--mark-text);
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        /* Main Area & Top Bar */
+        main {
+            padding: 26px 32px;
+            max-width: 1380px;
+            width: 100%;
+        }
+
+        @media (max-width: 640px) {
+            main {
+                padding: 16px;
+            }
+        }
+
+        header.top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .theme-switcher {
+            display: flex;
+            background-color: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .theme-btn {
+            background: none;
+            border: none;
+            padding: 8px 14px;
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: background 0.15s;
+        }
+
+        .theme-btn:not(:last-child) {
+            border-right: 2px solid var(--border-color);
+        }
+
+        .theme-btn.active {
+            background-color: var(--accent-primary);
+            color: var(--mark-text);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: var(--accent-primary);
+            color: var(--mark-text);
+            border: 2px solid var(--border-color);
+            padding: 9px 16px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-hard);
+            transition: transform 0.1s, box-shadow 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border-radius: 4px;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px var(--border-color);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translate(0, 0);
+            box-shadow: 2px 2px 0px var(--border-color);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background-color: var(--surface-card);
+            color: var(--text-main);
+        }
+
+        .btn-snapshot {
+            background-color: var(--accent-green);
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] .btn-snapshot {
+            color: #0b1120;
+        }
+
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard);
+            padding: 24px;
+            margin-bottom: 24px;
+            border-radius: 4px;
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background-color: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard);
+            padding: 20px;
+            border-radius: 4px;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-top: 6px;
+        }
+
+        /* Lookup Controls */
+        .lookup-box {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .input-text {
+            flex: 1;
+            min-width: 240px;
+            padding: 13px 16px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            background-color: var(--surface-card);
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            box-shadow: var(--shadow-hard);
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .input-text:focus {
+            border-color: var(--accent-primary);
+        }
+
+        /* Research Preview Card */
+        .research-preview {
+            background-color: var(--surface-card);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard);
+            padding: 26px;
+            margin-bottom: 28px;
+            border-radius: 4px;
+        }
+
+        .word-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .word-title-tag {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .word-title-tag h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+        }
+
+        .pos-badge {
+            background-color: var(--accent-primary);
+            color: var(--mark-text);
+            font-size: 0.72rem;
+            padding: 4px 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+        }
+
+        .phonetic-tag {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .section-subheading {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed var(--border-light);
+            padding-bottom: 4px;
+        }
+
+        /* Subtle, non-bold Nastaliq Urdu styling */
+        .urdu-text {
+            font-family: var(--font-urdu);
+            font-size: 1.15rem;
+            direction: rtl;
+            color: var(--text-main);
+            font-weight: 400 !important;
+            line-height: 2.1;
+        }
+
+        .example-box {
+            background-color: var(--bg-color);
+            border-left: 4px solid var(--accent-primary);
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            font-size: 0.96rem;
+            line-height: 1.55;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .example-urdu {
+            font-family: var(--font-urdu);
+            font-size: 1.05rem;
+            direction: rtl;
+            margin-top: 6px;
+            color: var(--text-muted);
+            font-weight: 400 !important;
+            line-height: 2;
+        }
+
+        /* Editorial Modal Popup - Scroll-Safe */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.62);
+            backdrop-filter: blur(2px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background-color: var(--surface-card);
+            border: 3px solid var(--border-color);
+            box-shadow: 8px 8px 0px var(--border-color);
+            width: 100%;
+            max-width: 780px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 28px 30px;
+            border-radius: 4px;
+            overflow-anchor: none;
+        }
+
+        .modal-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .modal-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .modal-source-pill {
+            font-size: 0.72rem;
+            padding: 3px 9px;
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-light);
+            color: var(--text-muted);
+            font-weight: 600;
+            border-radius: 3px;
+        }
+
+        .modal-close-btn {
+            width: 30px;
+            height: 30px;
+            background-color: var(--surface-color);
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .modal-close-btn:hover {
+            background-color: var(--accent-primary);
+            color: var(--mark-text);
+        }
+
+        .modal-section-label {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-main);
+            font-weight: 700;
+            margin-top: 18px;
+            margin-bottom: 9px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 11px 14px;
+            background-color: var(--surface-color);
+            border: 1.5px solid var(--border-light);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: border-color 0.15s, background-color 0.15s;
+            user-select: none;
+        }
+
+        .checkbox-item:hover {
+            border-color: var(--border-color);
+        }
+
+        .checkbox-item.checked-row {
+            border-color: var(--accent-primary);
+            background-color: var(--bg-color);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--accent-primary);
+            margin-top: 3px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .modal-ctx-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 3px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-light);
+            color: var(--accent-primary);
+            margin-bottom: 5px;
+        }
+
+        .syn-ant-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .syn-ant-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pill-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill-checkbox {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 11px;
+            background-color: var(--surface-color);
+            border: 1.5px solid var(--border-light);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+
+        .pill-checkbox:hover {
+            border-color: var(--border-color);
+        }
+
+        .pill-checkbox.checked-row {
+            border-color: var(--accent-primary);
+            background-color: var(--bg-color);
+            font-weight: 600;
+        }
+
+        .pill-checkbox input[type="checkbox"] {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        /* Notebook Table */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .notebook-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            background-color: var(--surface-card);
+            border: 2px solid var(--border-color);
+        }
+
+        .notebook-table th, .notebook-table td {
+            padding: 13px 16px;
+            border: 1px solid var(--border-light);
+            text-align: left;
+            font-size: 0.92rem;
+            vertical-align: top;
+        }
+
+        .notebook-table th {
+            background-color: var(--surface-color);
+            font-family: var(--font-display);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        /* Flashcards */
+        .flashcard-stage {
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .flashcard-box {
+            background-color: var(--surface-card);
+            border: 3px solid var(--border-color);
+            box-shadow: 6px 6px 0px var(--border-color);
+            padding: 42px 28px;
+            min-height: 360px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Reading Passage */
+        .passage-box {
+            background-color: var(--surface-card);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard);
+            padding: 28px;
+            font-size: 1.05rem;
+            line-height: 2.05;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+
+        .passage-box h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: var(--accent-primary);
+        }
+
+        .passage-box h3:first-child {
+            margin-top: 0;
+        }
+
+        .passage-box p {
+            margin-bottom: 14px;
+        }
+
+        .passage-box mark {
+            background-color: var(--mark-bg);
+            color: var(--mark-text);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background-color: var(--accent-primary);
+            color: var(--mark-text);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-hard);
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 2000;
+            transform: translateY(120%);
+            opacity: 0;
+            transition: all 0.25s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid var(--border-light);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    
+        .speak-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1.5px solid var(--border-color); border-radius: 50%; background: var(--surface-card); color: var(--text-main); font-size: 0.95rem; cursor: pointer; vertical-align: middle; flex: none; }
+        .speak-btn:hover { background: var(--accent-primary); color: #fff; }
+        .speak-btn.speaking { background: var(--accent-primary); color: #fff; }
+        #gate { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; background: var(--bg-color); padding: 20px; }
+        #gate.open { display: flex; }
+        #gate .gate-card { width: 100%; max-width: 420px; background: var(--surface-card); color: var(--text-main); border: 2px solid var(--border-color); box-shadow: var(--shadow-hard); padding: 28px; }
+        #gate h2 { font-family: var(--font-display); font-size: 1.7rem; margin-bottom: 8px; }
+        #gate p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; margin-bottom: 16px; }
+        #gate .gate-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        #gate input { flex: 1 1 180px; min-width: 0; }
+        #gate-msg { margin: 12px 0 0 !important; min-height: 1.2em; color: var(--accent-red) !important; }
+    
+        .goal-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 0 0 16px; }
+        .goal-row label { font-weight: 700; font-size: 0.92rem; }
+        .goal-row select, .goal-row input[type="number"] { width: auto; min-width: 130px; padding: 8px 12px; }
+        .goal-hint { color: var(--text-muted); font-size: 0.84rem; }
+        .lookup-notice { margin-top: 14px; padding: 14px 16px; border: 2px solid var(--accent-primary); background: var(--surface-card); font-size: 0.95rem; line-height: 1.55; }
+        .notice-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .nb-search { margin: 0 0 16px; }
+        .nb-search input { width: 100%; }
+        .nb-status { margin-top: 8px; font-size: 0.9rem; color: var(--text-muted); min-height: 1.3em; }
+        .nb-status .found { color: var(--accent-green); font-weight: 700; }
+        .nb-status .missing { color: var(--accent-red); font-weight: 700; }
+        .log-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+        .log-stats div { border: 2px solid var(--border-color); padding: 8px 14px; background: var(--surface-card); font-size: 0.85rem; color: var(--text-muted); }
+        .log-stats strong { display: block; font-family: var(--font-display); font-size: 1.35rem; color: var(--text-main); }
+        td.ok { color: var(--accent-green); font-weight: 700; }
+        td.miss { color: var(--text-muted); }
+        #sync-banner { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 900; max-width: min(560px, calc(100vw - 24px)); background: var(--surface-card); color: var(--text-main); border: 2px solid var(--border-color); box-shadow: var(--shadow-hard); padding: 14px 16px; font-size: 0.92rem; line-height: 1.5; }
+        #sync-banner .notice-actions { margin-top: 10px; }
+    
+        .nb-filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 0 0 16px; }
+        .nb-filters .chip { border: 2px solid var(--border-color); background: var(--surface-card); color: var(--text-main); padding: 6px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .nb-filters .chip.on { background: var(--accent-primary); color: #fff; }
+        .nb-filters select { width: auto; min-width: 170px; padding: 6px 10px; font-size: 0.85rem; }
+        .row-learned td { opacity: 0.62; }
+        .tag-pill { display: inline-block; margin: 4px 4px 0 0; padding: 1px 7px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; border: 1.5px solid currentColor; }
+        .tag-learned { color: var(--accent-green); }
+        .tag-due { color: var(--accent-red); }
+        .row-actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+        .rev-words { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+        .rev-words span { border: 1.5px solid var(--border-color); padding: 3px 10px; font-size: 0.88rem; background: var(--surface-card); }
+        .fc-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; font-size: 0.88rem; color: var(--text-muted); }
+        .fc-toolbar label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+        #fc-review { display: none; justify-content: center; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
+    </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b4fd8'/%3E%3Ctext x='32' y='33' font-family='Arial,sans-serif' font-weight='800' font-size='21' text-anchor='middle' fill='white'%3ESAT%3C/text%3E%3Cpath d='M16 46l9 8 23-14' fill='none' stroke='%23ffd23f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"></head>
+<body data-theme="paper">
+
+    <div class="app-container">
+        <!-- Left Sidebar -->
+        <aside>
+            <div>
+                <div class="brand">
+                    <div class="brand-logo">V</div>
+                    <div class="brand-title">
+                        <h1>VocabVault</h1>
+                        <span>SAT • IELTS • Spoken</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-title">Workspace</div>
+                    <ul class="nav-links">
+                        <li><div class="nav-link active" data-nav="dashboard" onclick="switchView('dashboard')">Dashboard <span id="dash-count" class="nav-badge">0</span></div></li>
+                        <li><div class="nav-link" data-nav="daily" onclick="switchView('daily')">Daily Assignment <span id="daily-progress-badge" class="nav-badge">0/30</span></div></li>
+                        <li><div class="nav-link" data-nav="notebook" onclick="switchView('notebook')">My Notebook <span id="notebook-count" class="nav-badge">0</span></div></li>
+                        <li><div class="nav-link" data-nav="research" onclick="switchView('research')">Back-page Research <span id="research-count" class="nav-badge">1</span></div></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-title">Practice & Review</div>
+                    <ul class="nav-links">
+                        <li><div class="nav-link" data-nav="flashcards" onclick="switchView('flashcards')">Active Flashcards</div></li>
+                        <li><div class="nav-link" data-nav="reading" onclick="switchView('reading')">100-150 Sentence Passage</div></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <div class="nav-section">
+                    <div class="nav-title">System & Setup</div>
+                    <ul class="nav-links">
+                        <li><div class="nav-link" data-nav="settings" onclick="switchView('settings')">Settings & Export</div></li>
+                    </ul>
+                </div>
+                <div id="mode-indicator" style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.45;">
+                    AI runs through your Netlify function (see Settings). Complete your daily words and save your standalone HTML study file anytime.
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main>
+            <header class="top-bar">
+                <a class="btn" href="../index.html" style="text-decoration:none"><svg class="satlogo" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" style="vertical-align:middle;margin-right:6px"><rect width="64" height="64" rx="14" fill="#1b4fd8"/><text x="32" y="33" font-family="Arial,sans-serif" font-weight="800" font-size="21" text-anchor="middle" fill="#fff">SAT</text><path d="M16 46l9 8 23-14" fill="none" stroke="#ffd23f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>&#8592; Home</a>
+                <div class="header-actions">
+                    <span id="header-date" style="font-size: 0.88rem; font-weight: 600;"></span>
+                    <button class="btn" onclick="switchView('daily')">+ Add Daily Word</button>
+                    <button class="btn btn-snapshot" onclick="downloadCompleteHTMLSnapshot()">⬇ Save Complete Study File (.html)</button>
+                </div>
+            </header>
+
+            <!-- VIEW 1: DASHBOARD -->
+            <div id="view-dashboard" class="view-section active">
+                <div class="card">
+                    <h2 class="card-title">Build a vocabulary that stays with you.</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; line-height: 1.6;">
+                        Research any English word instantly with AI. Curate your clean notebook, practice with active flashcards and 5-chapter passages, and click <strong>Save Complete Study File (.html)</strong> when your 30-word daily assignment is done to keep a permanent offline copy on your PC.
+                    </p>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button class="btn" onclick="switchView('daily')">Continue Daily Assignment →</button>
+                        <button class="btn btn-secondary" onclick="switchView('notebook')">Open My Notebook</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="nav-title">Words in Notebook</div>
+                        <div id="stat-notebook" class="stat-number">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="nav-title">Today's Daily Task</div>
+                        <div id="stat-daily" class="stat-number">0/30</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="nav-title">Back-page Research</div>
+                        <div id="stat-research" class="stat-number">0</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 6px;">Revision due today</h3>
+                    <div id="revision-box"></div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 10px;">Daily Log</h3>
+                    <div id="daily-log"></div>
+                </div>
+
+                <div class="card" style="background-color: var(--surface-card);">
+                    <h3 style="font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 8px;">How Your Daily Workflow Works</h3>
+                    <ol style="padding-left: 20px; line-height: 1.75; font-size: 0.92rem; color: var(--text-muted);">
+                        <li>Go to <strong>Daily Assignment</strong>, choose your daily goal, and type any new word. If a word is already in your notebook you will be told right away.</li>
+                        <li>Click <strong>+ Add to Notebook & Count Task</strong> and tick only the specific examples, meanings, or synonyms you want in your notebook.</li>
+                        <li>Once you finish your daily words, click <strong>⬇ Save Complete Study File (.html)</strong> in the top bar. That downloaded file locks in all your notes, flashcards, research library, and generated reading passage so you can open it anytime locally on your PC!</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- VIEW 2: DAILY ASSIGNMENT -->
+            <div id="view-daily" class="view-section">
+                <div class="card">
+                    <h2 class="card-title">Daily Word Assignment (<span id="daily-header-count">0/30</span> completed)</h2>
+                    <div class="goal-row">
+                        <label for="goal-select">Daily goal:</label>
+                        <select id="goal-select" class="input-text" onchange="onGoalSelect(this.value)">
+                            <option value="10">10 words</option><option value="15">15 words</option><option value="20">20 words</option>
+                            <option value="25">25 words</option><option value="30">30 words</option><option value="40">40 words</option>
+                            <option value="50">50 words</option><option value="75">75 words</option><option value="100">100 words</option>
+                            <option value="custom">Custom...</option>
+                        </select>
+                        <input type="number" id="goal-custom" class="input-text" min="1" max="500" placeholder="How many?" style="display: none;" onchange="setDailyGoal(this.value)">
+                        <span class="goal-hint">No upper limit: add as many words as you like. Each word is counted on the day you add it.</span>
+                    </div>
+                    <p style="color: var(--text-muted); margin-bottom: 18px;">
+                        Enter any English word below. AI generates 4-5 simple example sentences, precise meanings, short Urdu meanings, synonyms, and antonyms.
+                    </p>
+                    <div class="lookup-box">
+                        <input type="text" id="word-input" class="input-text" placeholder="Type any word (e.g., meticulous, ephemeral, ubiquitous)..." onkeydown="if(event.key==='Enter') lookupWord()">
+                        <button id="lookup-btn" class="btn" onclick="lookupWord()">✨ AI Lookup & Research</button>
+                    </div>
+                    <div id="lookup-notice" class="lookup-notice" style="display: none;" role="status"></div>
+                </div>
+
+                <!-- Today's Researched & Added Words List (Clean, non-cluttered view) -->
+                <div class="card">
+                    <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 14px;">Today's Researched Words</h3>
+                    <div id="today-words-list">
+                        <p style="color: var(--text-muted); font-size: 0.9rem; font-style: italic;">Search any word above to open the instant selection modal and curate your notebook.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 3: MY NOTEBOOK -->
+            <div id="view-notebook" class="view-section">
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+                        <h2 class="card-title" style="margin: 0;">My Clean Notebook</h2>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="btn btn-secondary" onclick="exportNotebookTXT()">Export Notebook (TXT)</button>
+                            <button class="btn btn-secondary" onclick="exportNotebookPDF()">Export Notebook (PDF)</button>
+                            <button class="btn btn-snapshot" onclick="downloadCompleteHTMLSnapshot()">⬇ Save Complete Study File (.html)</button>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); margin-bottom: 18px;">Your hand-curated notebook entries. Only the exact items you checked appear here.</p>
+                    <div class="nb-search">
+                        <input type="search" id="nb-search" class="input-text" placeholder="Search your notebook: word, meaning, synonym..." oninput="onNotebookSearch(this.value)" autocomplete="off">
+                        <div id="nb-search-status" class="nb-status" aria-live="polite"></div>
+                    </div>
+                    <div id="nb-filters" class="nb-filters"></div>
+                    <div id="notebook-list-container"></div>
+                </div>
+            </div>
+
+            <!-- VIEW 4: BACK-PAGE RESEARCH LIBRARY -->
+            <div id="view-research" class="view-section">
+                <div class="card">
+                    <h2 class="card-title">Back-Page Research Library</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 18px;">Every word you look up is automatically archived in full detail here as your permanent reference library.</p>
+                    <div id="research-library-container"></div>
+                </div>
+            </div>
+
+            <!-- VIEW 5: ACTIVE FLASHCARDS -->
+            <div id="view-flashcards" class="view-section">
+                <div class="flashcard-stage">
+                    <div class="fc-toolbar">
+                        <span id="fc-mode"></span>
+                        <label><input type="checkbox" id="fc-hide-learned" checked onchange="onHideLearned(this.checked)"> Hide words I have learned</label>
+                    </div>
+                    <div id="flashcard-container" class="flashcard-box" onclick="flipFlashcard()">
+                        <div>
+                            <span id="fc-pos" class="pos-badge" style="margin-bottom: 14px; display: inline-block;">Ready</span>
+                            <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 16px;">
+                                <h2 id="fc-word" style="font-family: var(--font-display); font-size: 2.4rem; text-transform: uppercase; margin: 0;">Add words first</h2>
+                                <button type="button" id="fc-speak" class="speak-btn" data-say="" title="Hear pronunciation" aria-label="Hear pronunciation" style="display:none;">&#128266;</button>
+                            </div>
+                            <div id="fc-content" style="font-size: 1.05rem; line-height: 1.65; color: var(--text-muted);">Add words to your notebook to begin active recall flashcards.</div>
+                        </div>
+                        <div id="fc-hint" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted);">
+                            Click card to flip & reveal details
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: center; gap: 14px; align-items: center;">
+                        <button class="btn btn-secondary" onclick="prevFlashcard()">← Previous</button>
+                        <span id="fc-counter" style="font-size: 0.88rem; font-weight: 600; color: var(--text-muted);">0 / 0</span>
+                        <button class="btn" onclick="nextFlashcard()">Next Word →</button>
+                    </div>
+                    <div id="fc-review">
+                        <button class="btn btn-secondary" type="button" onclick="rateCard(false)" style="color: var(--accent-red); border-color: var(--accent-red);">Not yet (see again tomorrow)</button>
+                        <button class="btn" type="button" onclick="rateCard(true)">I remember &#10003;</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 6: 100-150 SENTENCE PASSAGE -->
+            <div id="view-reading" class="view-section">
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+                        <h2 class="card-title" style="margin: 0;">100–150 Sentence AI Revision Passage</h2>
+                        <button id="passage-btn" class="btn" onclick="generatePassage()">✨ Generate 5-Chapter Passage</button>
+                    </div>
+                    <p style="color: var(--text-muted); margin-bottom: 10px;">
+                        Weaves all words from <strong>My Notebook</strong> into an engaging 5-chapter SAT & IELTS reading passage with every target vocabulary word highlighted. Generated passages are also preserved when you download your Complete Study File (.html).
+                    </p>
+                    <div id="passage-output" class="passage-box" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- VIEW 7: SETTINGS & EXPORT -->
+            <div id="view-settings" class="view-section">
+                <div class="card" style="margin-bottom: 22px;">
+                    <h2 class="card-title">AI Provider</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 14px; line-height: 1.6; font-size: 0.92rem;">
+                        Your API keys stay on the server (Netlify), never in this page. Pick which AI answers your lookups. <strong>Auto</strong> tries Gemini first. If Gemini is busy, too slow or out of free quota, it switches by itself to the next one that has a key (Claude / Anthropic next, then DeepSeek, Qwen, OpenAI, Groq, OpenRouter).
+                    </p>
+                    <details style="margin-bottom: 14px; font-size: 0.9rem; line-height: 1.7;">
+                        <summary style="cursor: pointer; font-weight: 600;">How to add an API key (Anthropic / Claude and others)</summary>
+                        <ol style="margin: 10px 0 0 20px;">
+                            <li>Open <strong>Netlify</strong> &rarr; your site &rarr; <strong>Site configuration</strong> &rarr; <strong>Environment variables</strong> &rarr; <strong>Add a variable</strong>.</li>
+                            <li>Type the name, paste the key, save. Names to use:<br>
+                                <code>GEMINI_API_KEY</code> (Gemini) &middot; <code>ANTHROPIC_API_KEY</code> (Claude) &middot; <code>DEEPSEEK_API_KEY</code> &middot; <code>DASHSCOPE_API_KEY</code> (Qwen) &middot; <code>OPENAI_API_KEY</code> &middot; <code>GROQ_API_KEY</code> &middot; <code>OPENROUTER_API_KEY</code></li>
+                            <li>Go to <strong>Deploys</strong> &rarr; <strong>Trigger deploy</strong> &rarr; <strong>Clear cache and deploy site</strong>. New keys work only after this.</li>
+                            <li>Come back here and press <strong>Save &amp; Test</strong>. Each key shows <em>working</em>, <em>key rejected</em> or <em>out of free quota</em>.</li>
+                        </ol>
+                        <p style="margin-top: 8px;">Optional: <code>PROVIDER_ORDER</code> = for example <code>gemini,claude,deepseek</code> to choose the order. Never paste a key into this page or into a chat.</p>
+                    </details>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 12px;">
+                        <select id="ai-provider" class="input-text" style="max-width: 240px;">
+                            <option value="auto">Auto (Gemini first, then backups)</option>
+                            <option value="gemini">Gemini only</option>
+                            <option value="claude">Claude (Anthropic) only</option>
+                            <option value="deepseek">DeepSeek only</option>
+                            <option value="qwen">Qwen only</option>
+                            <option value="openai">OpenAI only</option>
+                            <option value="groq">Groq only</option>
+                            <option value="openrouter">OpenRouter only</option>
+                        </select>
+                        <input type="password" id="ai-pass" class="input-text" placeholder="Site passcode (if you set one)" style="max-width: 260px;" autocomplete="off">
+                        <button class="btn" onclick="testAiConnection()">Save & Test</button>
+                    </div>
+                    <div id="ai-status" style="font-size: 0.88rem; color: var(--text-muted);">Press Save & Test to check the connection.</div>
+                </div>
+
+                <div class="card" style="margin-bottom: 22px;">
+                    <h2 class="card-title">Cloud Sync (optional)</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 14px; line-height: 1.6; font-size: 0.92rem;">
+                        Keeps your notebook, research and daily log in the cloud so the same data opens on your phone and laptop. It needs the site passcode (APP_PASSCODE). Pick your own profile name; friends should use a different one so data never mixes.
+                    </p>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 12px;">
+                        <input type="text" id="sync-profile" class="input-text" placeholder="Profile name (e.g. hina)" style="max-width: 220px;" autocomplete="off">
+                        <input type="password" id="sync-pin" class="input-text" placeholder="Personal PIN (optional)" style="max-width: 210px;" autocomplete="off">
+                        <label style="display: inline-flex; gap: 8px; align-items: center; font-size: 0.92rem;"><input type="checkbox" id="sync-enabled"> Turn on sync</label>
+                        <button class="btn" type="button" onclick="saveSyncSettings()">Save</button>
+                        <button class="btn btn-secondary" type="button" onclick="pushToCloud(true)">Save to cloud now</button>
+                        <button class="btn btn-secondary" type="button" onclick="pullFromCloud(true)">Load from cloud</button>
+                    </div>
+                    <div id="sync-status" style="font-size: 0.88rem; color: var(--text-muted);">Sync is off.</div>
+                </div>
+                <div class="card">
+                    <h2 class="card-title">Save Offline Study File & Exports</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; line-height: 1.6;">
+                        When you complete your daily 30-word assignment, download your <strong>Complete Self-Contained HTML Study File</strong>. Opening that file on your PC anytime in Chrome displays all your saved Notebook rows, Back-Page Research archive, Active Flashcards, and generated Reading Passage completely intact offline.
+                    </p>
+                    <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 24px;">
+                        <button class="btn btn-snapshot" onclick="downloadCompleteHTMLSnapshot()">⬇ Save Complete Study File (.html)</button>
+                        <button class="btn btn-secondary" onclick="exportBackupJSON()">Download JSON Backup</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('restore-file').click()">Restore from JSON Backup</button>
+                        <input type="file" id="restore-file" accept=".json,application/json" style="display: none;" onchange="restoreBackupFile(this.files[0]); this.value = '';">
+                        <button class="btn btn-secondary" onclick="resetCurrentSession()" style="color: var(--accent-red); border-color: var(--accent-red);">Reset Session Slate</button>
+                    </div>
+
+                    <h3 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 8px;">Export Curated Notebook</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 14px; font-size: 0.9rem;">Download your selected notebook definitions and examples as a clean text file.</p>
+                    <button class="btn btn-secondary" onclick="exportNotebookTXT()">Export Notebook (TXT)</button>
+                    <button class="btn btn-secondary" onclick="exportNotebookPDF()">Export Notebook (PDF)</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- SELECTIVE NOTEBOOK MODAL (Editorial Layout, All Checkboxes Unchecked & Scroll-Safe) -->
+    <div id="select-modal" class="modal-overlay" onclick="if(event.target===this) closeModal()">
+        <div id="select-modal-card" class="modal-card">
+            <div class="modal-top-bar">
+                <div>
+                    <div class="modal-meta-row">
+                        <span id="modal-word-pos" class="pos-badge">ADJECTIVE</span>
+                        <span id="modal-word-phonetic" class="phonetic-tag">/ˈfiːzɪbəl/</span>
+                        <span class="modal-source-pill">AI Research + Urdu Meanings</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                        <h2 id="modal-word-title" style="font-family: var(--font-display); font-size: 1.95rem; text-transform: uppercase; letter-spacing: -0.01em;">WORD</h2>
+                        <button type="button" id="modal-speak" class="speak-btn" data-say="" title="Hear pronunciation" aria-label="Hear pronunciation">&#128266;</button>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeModal()" title="Close">×</button>
+            </div>
+
+            <p style="color: var(--text-muted); margin-bottom: 14px; font-size: 0.88rem; line-height: 1.5;">
+                <strong style="color: var(--text-main);">Back-Page Archived:</strong> Complete research is permanently saved in Back-Page Research. Select below which items to copy into your clean notebook (all unchecked by default):
+            </p>
+
+            <div id="modal-options-list"></div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 2px solid var(--border-light);">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn" onclick="confirmAddToNotebook()">✓ Add Selected Items to Notebook</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Message -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Embedded Snapshot Data Placeholder -->
+    <script id="embedded-snapshot-data" type="application/json">null</script>
+
+    <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+        <h2 id="gate-title">VocabVault</h2>
+        <p>This study site is protected. Enter the passcode you were given to continue.</p>
+        <div class="gate-row">
+            <input type="password" id="gate-pass" class="input-text" placeholder="Passcode" autocomplete="off">
+            <button class="btn" id="gate-btn" type="button">Unlock</button>
+        </div>
+        <p id="gate-msg"></p>
+    </div>
+</div>
+<script>
+        /* AI runs through the Netlify function (/.netlify/functions/ai). No API keys live in this file. */
+
+        const STARTER_FEASIBLE = {
+            word: "Feasible",
+            pos: "adjective",
+            phonetic: "/ˈfiːzɪbəl/",
+            examples: [
+                {
+                    context: "",
+                    en: "The engineers concluded that building a suspension bridge across the wide estuary was technically feasible despite the substantial budget.",
+                    ur: "انجینئرز نے اس بات کا عزم کیا کہ زیادہ لاگت کے باوجود وسیع مہانے پر معلق پل بنانا تکنیکی طور پر ممکن اور قابلِ عمل تھا۔"
+                },
+                {
+                    context: "",
+                    en: "Governments must ensure that ambitious environmental policies remain economically feasible for small and medium-sized enterprises.",
+                    ur: "حکومتوں کو یہ یقینی بنانا چاہیے کہ پرجوش ماحولیاتی پالیسیاں چھوٹے اور درمیانے درجے کے کاروباری اداروں کے لیے معاشی طور پر ممکن رہیں۔"
+                },
+                {
+                    context: "",
+                    en: "Completing my entire research thesis in just two weeks sounds great, but honestly, it is not really feasible.",
+                    ur: "صرف دو ہفتوں میں اپنا پورا تحقیقی مقالہ مکمل کرنا اچھا لگتا ہے، لیکن سچی بات یہ ہے کہ یہ واقعی ممکن نہیں ہے۔"
+                },
+                {
+                    context: "",
+                    en: "Let's review our schedule and budget first to see if planning a weekend trip up north is feasible right now.",
+                    ur: "آئیے پہلے اپنے شیڈول اور بجٹ کا جائزہ لیں اور دیکھیں کہ کیا ابھی شمال کی طرف ہفتے کے آخر میں سفر کا منصوبہ بنانا ممکن ہے۔"
+                }
+            ],
+            englishMeanings: [
+                "Possible to do easily or conveniently; capable of being accomplished or brought about.",
+                "Likely, probable, or suitable for practical implementation."
+            ],
+            urduMeanings: [
+                "ممکن (mumkin)",
+                "قابلِ عمل (qaabil-e-amal)",
+                "جو آسانی سے ہو سکے (jo aasaani se ho sakay)"
+            ],
+            synonyms: ["practicable", "viable", "achievable", "workable", "attainable"],
+            antonyms: ["impracticable", "unfeasible", "impossible", "unattainable", "unworkable"]
+        };
+
+        let appData = {
+            notebook: [],
+            researchLibrary: [],
+            dailyCompleted: 0,
+            dailyTarget: 30,
+            savedPassageHtml: ""
+        };
+
+        let currentActiveResearch = null;
+        let currentCardIndex = 0;
+        let cardRevealed = false;
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        const STORE_KEY = 'vocabvault_data_v1';
+
+        function loadStorage() {
+            const embeddedEl = document.getElementById('embedded-snapshot-data');
+            let loadedFromSnapshot = false;
+
+            if (embeddedEl && embeddedEl.textContent.trim() !== "null" && embeddedEl.textContent.trim() !== "") {
+                try {
+                    const parsed = JSON.parse(embeddedEl.textContent);
+                    if (parsed && Array.isArray(parsed.notebook)) {
+                        appData = parsed;
+                        loadedFromSnapshot = true;
+                        document.getElementById('mode-indicator').innerHTML =
+                            "<strong>Offline Study Snapshot Loaded:</strong> All your saved notes, flashcards, research library, and reading passage are intact.";
+                    }
+                } catch (e) {
+                    console.error("Snapshot parse error:", e);
+                }
+            }
+
+            // Saved work lives in localStorage so it survives reloads, new tabs and closing the browser.
+            // Old sessionStorage data (from the previous version) is picked up once and moved over.
+            let localSaved = null;
+            try { localSaved = localStorage.getItem(STORE_KEY); } catch (e) {}
+            if (!localSaved) { try { localSaved = sessionStorage.getItem('vocabvault_live_session'); } catch (e) {} }
+            if (localSaved) {
+                try {
+                    const p = JSON.parse(localSaved);
+                    if (p && Array.isArray(p.notebook)) {
+                        appData = Object.assign({ notebook: [], researchLibrary: [], dailyCompleted: 0, dailyTarget: 30, savedPassageHtml: "" }, p);
+                        if (!Array.isArray(appData.researchLibrary)) appData.researchLibrary = [];
+                        loadedFromSnapshot = false;
+                        const mi = document.getElementById('mode-indicator');
+                        if (mi && /Offline Study Snapshot/.test(mi.textContent)) mi.textContent = '';
+                    }
+                } catch (e) { console.error('Saved data parse error:', e); }
+            }
+            // Remove the old built-in sample word ("Feasible") unless it is in the notebook.
+            if (!Array.isArray(appData.notebook)) appData.notebook = [];
+            appData.researchLibrary = (appData.researchLibrary || []).filter(r =>
+                !(isStarterEntry(r) && !appData.notebook.some(n => n.word.toLowerCase() === 'feasible')));
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(appData)); } catch (e) {}
+
+            if (appData.researchLibrary.length > 0) {
+                currentActiveResearch = appData.researchLibrary[0];
+            }
+
+            if (appData.savedPassageHtml) {
+                const passageOut = document.getElementById('passage-output');
+                passageOut.style.display = 'block';
+                passageOut.innerHTML = appData.savedPassageHtml;
+            }
+
+            updateUI();
+            updateFlashcardView();
+        }
+
+        function saveStorage() {
+            appData.updatedAt = Date.now();
+            try {
+                localStorage.setItem(STORE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                try { sessionStorage.setItem('vocabvault_live_session', JSON.stringify(appData)); } catch (e2) {}
+            }
+            schedulePush();
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById('stat-notebook').innerText = appData.notebook.length;
+            document.getElementById('notebook-count').innerText = appData.notebook.length;
+            document.getElementById('dash-count').innerText = appData.notebook.length;
+
+            appData.dailyTarget = Math.max(1, parseInt(appData.dailyTarget, 10) || 30);
+            appData.dailyCompleted = todayCount();
+            const dailyText = `${appData.dailyCompleted}/${appData.dailyTarget}${appData.dailyCompleted >= appData.dailyTarget ? ' \u2713' : ''}`;
+            document.getElementById('stat-daily').innerText = dailyText;
+            document.getElementById('daily-progress-badge').innerText = dailyText;
+            document.getElementById('daily-header-count').innerText = dailyText;
+            syncGoalControls();
+
+            document.getElementById('stat-research').innerText = appData.researchLibrary.length;
+            document.getElementById('research-count').innerText = appData.researchLibrary.length;
+
+            renderTodayWordsList();
+            renderNotebookList();
+            renderResearchLibrary();
+            renderDailyLog();
+            renderRevision();
+            updateFlashcardView();
+        }
+
+        function setTheme(themeName, btnEl) {
+            document.body.setAttribute('data-theme', themeName);
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+        }
+
+        window.switchView = function(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+
+            const targetView = document.getElementById('view-' + viewId);
+            if (targetView) targetView.classList.add('active');
+
+            const activeNav = document.querySelector(`.nav-link[data-nav="${viewId}"]`);
+            if (activeNav) activeNav.classList.add('active');
+        };
+
+        const AI_CFG_KEY = 'vv_ai_cfg';
+        function aiCfg() {
+            try { return Object.assign({ provider: 'auto', passcode: '' }, JSON.parse(localStorage.getItem(AI_CFG_KEY) || '{}')); }
+            catch (e) { return { provider: 'auto', passcode: '' }; }
+        }
+        async function callAI(body, maxRetries = 2) {
+            const c = aiCfg();
+            let delay = 800;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch('/.netlify/functions/ai', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(Object.assign({}, body, { provider: c.provider, passcode: c.passcode }))
+                    });
+                    const data = await response.json().catch(() => ({}));
+                    if (!response.ok) {
+                        const msg = response.status === 404
+                            ? 'AI server not found. AI works only on your live Netlify site (not when this file is opened from your PC).'
+                            : (data.error || ('HTTP ' + response.status));
+                        const e = new Error(msg); e.status = response.status; throw e;
+                    }
+                    if (data && data.skipped && data.skipped.length && typeof showToast === 'function') showToast(data.skipped[0].name + ' was ' + data.skipped[0].why + '. Used ' + data.provider + ' instead.');
+                    return data;
+                } catch (err) {
+                    const fatal = [400, 401, 404, 500, 502].includes(err.status);
+                    if (attempt === maxRetries || fatal) throw err;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+            }
+        }
+        function initAiSettings() {
+            const c = aiCfg();
+            const p = document.getElementById('ai-provider'), w = document.getElementById('ai-pass');
+            if (p) p.value = c.provider;
+            if (w) w.value = c.passcode;
+        }
+        function saveAiSettings() {
+            const p = document.getElementById('ai-provider').value, w = document.getElementById('ai-pass').value;
+            try { localStorage.setItem(AI_CFG_KEY, JSON.stringify({ provider: p, passcode: w })); } catch (e) {}
+            showToast('AI settings saved on this device.');
+        }
+        async function testAiConnection() {
+            const out = document.getElementById('ai-status');
+            saveAiSettings();
+            out.style.color = 'var(--text-muted)';
+            out.textContent = 'Checking server...';
+            try {
+                const r = await callAI({ task: 'status', check: true }, 0);
+                out.style.color = 'inherit';
+                const lines = r.providers.map(p => p + ': ' + ((r.checks && r.checks[p]) || 'found'));
+                const bad = lines.some(l => /REJECTED/.test(l));
+                out.style.color = bad ? 'var(--accent-red)' : 'inherit';
+                out.style.whiteSpace = 'pre-line';
+                out.textContent = (r.providers.length ? lines.join('\n') + '\nAuto order: ' + (r.order.join(' > ') || 'none') : 'No API key found on the server yet. Add GEMINI_API_KEY and ANTHROPIC_API_KEY in Netlify (see the steps above).');
+            } catch (e) {
+                out.style.color = 'var(--accent-red)';
+                out.textContent = 'Not connected: ' + e.message;
+            }
+        }
+        window.addEventListener('DOMContentLoaded', initAiSettings);
+
+        /* ---------- live date in the header ---------- */
+        function setHeaderDate() {
+            const el = document.getElementById('header-date');
+            if (el) el.textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        setHeaderDate();
+        setInterval(setHeaderDate, 60 * 1000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) setHeaderDate(); });
+
+        /* ---------- pronunciation (browser voice, no API key needed) ---------- */
+        function pickEnglishVoice() {
+            const voices = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+            return voices.find(v => /^en[-_]US/i.test(v.lang) && /google|natural|microsoft|samantha|enhanced/i.test(v.name))
+                || voices.find(v => /^en[-_](US|GB)/i.test(v.lang))
+                || voices.find(v => /^en/i.test(v.lang)) || null;
+        }
+        function speakWord(text, btn) {
+            if (!('speechSynthesis' in window)) { showToast('Your browser does not support voice playback.'); return; }
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'en-US';
+            u.rate = 0.85;
+            const v = pickEnglishVoice();
+            if (v) { u.voice = v; u.lang = v.lang; }
+            if (btn) { btn.classList.add('speaking'); u.onend = u.onerror = () => btn.classList.remove('speaking'); }
+            speechSynthesis.speak(u);
+        }
+        if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
+        // Capture phase so the flashcard does not flip when its speaker button is pressed.
+        document.addEventListener('click', (e) => {
+            const b = e.target.closest && e.target.closest('[data-say]');
+            if (!b) return;
+            e.stopPropagation();
+            e.preventDefault();
+            if (b.dataset.say) speakWord(b.dataset.say, b);
+        }, true);
+
+        /* ---------- passcode gate (semi-private site) ---------- */
+        async function pingServer(passcode) {
+            const r = await fetch('/.netlify/functions/ai', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ task: 'ping', passcode: passcode })
+            });
+            return r.status;
+        }
+        function showGate(msg) {
+            const g = document.getElementById('gate');
+            g.classList.add('open');
+            document.getElementById('gate-msg').textContent = msg || '';
+            setTimeout(() => document.getElementById('gate-pass').focus(), 50);
+        }
+        async function checkGate() {
+            try {
+                const status = await pingServer(aiCfg().passcode);
+                if (status === 401) { showGate(); return; }
+            } catch (e) { /* offline or opened as a local file: no gate */ }
+            document.getElementById('gate').classList.remove('open');
+        }
+        async function submitGate() {
+            const val = document.getElementById('gate-pass').value;
+            const msg = document.getElementById('gate-msg');
+            msg.textContent = 'Checking...';
+            try {
+                const status = await pingServer(val);
+                if (status === 401) { msg.textContent = 'Wrong passcode. Try again.'; return; }
+                const c = aiCfg(); c.passcode = val;
+                try { localStorage.setItem(AI_CFG_KEY, JSON.stringify(c)); } catch (e) {}
+                initAiSettings();
+                document.getElementById('gate').classList.remove('open');
+                initialSyncCheck();
+            } catch (e) { msg.textContent = 'Could not reach the server. Check your internet and try again.'; }
+        }
+        document.getElementById('gate-btn').addEventListener('click', submitGate);
+        document.getElementById('gate-pass').addEventListener('keydown', (e) => { if (e.key === 'Enter') submitGate(); });
+        window.addEventListener('DOMContentLoaded', checkGate);
+
+        /* ---------- learned words, revision schedule, date filter, PDF, restore ---------- */
+        let nbStatus = 'all';
+        let nbDay = '';
+        let revisionMode = false;
+        let revisionDeck = [];
+        let fcHideLearned = true;
+        const REVIEW_STEPS = [1, 3, 7, 14, 30];
+
+        function addDaysISO(iso, n) {
+            const d = new Date(iso + 'T00:00:00');
+            d.setDate(d.getDate() + n);
+            return todayISO(d);
+        }
+        function nextReviewOf(n) { return n.nextReview || addDaysISO(entryDay(n) || todayISO(), 1); }
+        function isDue(n) { return !n.learned && nextReviewOf(n) <= todayISO(); }
+        function dueWords() { return appData.notebook.filter(isDue); }
+
+        function setNbStatus(s) { nbStatus = s; renderNotebookList(); }
+        function setNbDay(d) { nbDay = d; renderNotebookList(); }
+        function toggleLearned(idx) {
+            const item = appData.notebook[idx];
+            if (!item) return;
+            item.learned = !item.learned;
+            saveStorage();
+            showToast(item.learned ? `"${item.word}" marked as learned.` : `"${item.word}" moved back to learning.`);
+        }
+        function onHideLearned(v) { fcHideLearned = !!v; currentCardIndex = 0; cardRevealed = false; updateFlashcardView(); }
+
+        function renderRevision() {
+            const box = document.getElementById('revision-box');
+            if (!box) return;
+            const due = dueWords();
+            if (!appData.notebook.length) { box.innerHTML = '<p style="color: var(--text-muted); font-style: italic;">Add words to start your revision schedule.</p>'; return; }
+            if (!due.length) {
+                const upcoming = appData.notebook.filter(n => !n.learned).map(nextReviewOf).sort()[0];
+                box.innerHTML = `<p style="color: var(--text-muted);">Nothing is due right now. &#127881;${upcoming ? ' Next revision: ' + escapeHtml(niceDay(upcoming)) + '.' : ''}</p>`;
+                return;
+            }
+            const names = due.slice(0, 14).map(n => `<span>${escapeHtml(n.word)}</span>`).join('');
+            box.innerHTML = `<p style="color: var(--text-muted); font-size: 0.92rem;">Words come back after 1, 3, 7, 14 and 30 days when you remember them. Words you miss return the next day.</p>
+                <div class="rev-words">${names}${due.length > 14 ? `<span>+${due.length - 14} more</span>` : ''}</div>
+                <button class="btn" type="button" onclick="startRevision()">Start revision (${due.length} ${due.length === 1 ? 'word' : 'words'})</button>`;
+        }
+        function startRevision() {
+            const due = dueWords();
+            if (!due.length) { showToast('Nothing is due for revision.'); return; }
+            revisionDeck = due.map(n => n.word);
+            revisionMode = true;
+            currentCardIndex = 0;
+            cardRevealed = false;
+            switchView('flashcards');
+            updateFlashcardView();
+        }
+        function exitRevision() { revisionMode = false; currentCardIndex = 0; cardRevealed = false; updateFlashcardView(); }
+        function rateCard(ok) {
+            const deck = flashDeck();
+            if (!revisionMode || !deck.length) return;
+            const item = deck[((currentCardIndex % deck.length) + deck.length) % deck.length];
+            const today = todayISO();
+            item.stage = ok ? Math.min((item.stage || 0) + 1, 4) : 0;
+            item.lastReviewed = today;
+            item.nextReview = addDaysISO(today, ok ? REVIEW_STEPS[item.stage] : 1);
+            revisionDeck = revisionDeck.filter(w => w !== item.word);
+            cardRevealed = false;
+            if (!revisionDeck.length) { revisionMode = false; showToast('Revision finished. Well done!'); }
+            else showToast(ok ? `Great. "${item.word}" comes back on ${niceDay(item.nextReview)}.` : `"${item.word}" will come back tomorrow.`);
+            saveStorage();
+        }
+
+        function buildNotebookPrintHTML(rows) {
+            const li = arr => (arr || []).map(x => escapeHtml(x));
+            const body = rows.map(({ item }) => `<tr>
+                <td><strong>${escapeHtml(item.word)}</strong><br><small>${escapeHtml(item.pos || '')}</small>${item.learned ? '<br><small>learned</small>' : ''}</td>
+                <td>${li(item.englishMeanings).map(m => `<div>&bull; ${m}</div>`).join('')}${(item.urduMeanings || []).length ? `<div class="ur">${li(item.urduMeanings).join(' &#1548; ')}</div>` : ''}
+                    ${(item.synonyms || []).length ? `<div class="sm"><b>Syn:</b> ${li(item.synonyms).join(', ')}</div>` : ''}${(item.antonyms || []).length ? `<div class="sm"><b>Ant:</b> ${li(item.antonyms).join(', ')}</div>` : ''}</td>
+                <td>${(item.examples || []).map(ex => `<div>&bull; ${escapeHtml(ex.en)}</div>`).join('') || '&mdash;'}</td></tr>`).join('');
+            return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>VocabVault Notebook</title>
+                <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400&display=swap" rel="stylesheet">
+                <style>body{font-family:Georgia,'Times New Roman',serif;color:#111;margin:24px}h1{font-size:22px;margin:0 0 4px}p.m{margin:0 0 14px;color:#555;font-size:12px}
+                table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #999;padding:6px 8px;vertical-align:top;text-align:left}th{background:#eee}tr{page-break-inside:avoid}
+                .ur{font-family:'Noto Nastaliq Urdu',serif;font-size:13px;margin-top:4px;direction:rtl;text-align:right}.sm{color:#444;margin-top:3px}small{color:#555}</style></head>
+                <body><h1>VocabVault Notebook</h1><p class="m">${rows.length} words &middot; ${escapeHtml(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }))}</p>
+                <table><tr><th style="width:15%">Word</th><th style="width:38%">Meanings &amp; synonyms</th><th>Examples</th></tr>${body}</table></body></html>`;
+        }
+        function exportNotebookPDF() {
+            const rows = filteredNotebookRows();
+            if (!rows.length) { showToast('There are no words to export.'); return; }
+            const f = document.createElement('iframe');
+            f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+            document.body.appendChild(f);
+            const d = f.contentWindow.document;
+            d.open(); d.write(buildNotebookPrintHTML(rows)); d.close();
+            showToast('In the print window choose "Save as PDF".');
+            setTimeout(() => {
+                const ready = d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve();
+                ready.then(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 4000); });
+            }, 400);
+        }
+
+        function restoreBackupFile(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(reader.result);
+                    if (!data || !Array.isArray(data.notebook)) throw new Error('not a VocabVault backup');
+                    if (!confirm('Replace the data on this device with this backup (' + data.notebook.length + ' words)?')) return;
+                    data.updatedAt = Date.now();
+                    applyCloudData(data);
+                    saveStorage();
+                    showToast('Backup restored: ' + data.notebook.length + ' words.');
+                } catch (e) { showToast('That file is not a valid VocabVault backup.'); }
+            };
+            reader.readAsText(file);
+        }
+
+
+        /* ---------- daily goal, day-by-day counting ---------- */
+        let notebookQuery = '';
+        let pendingWord = '';
+        function todayISO(d) {
+            d = d || new Date();
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+        function entryDay(n) {
+            if (n.addedOn) return n.addedOn;
+            const t = Date.parse(n.dateAdded);
+            return isNaN(t) ? null : todayISO(new Date(t));
+        }
+        function todayCount() {
+            const t = todayISO();
+            return appData.notebook.filter(n => entryDay(n) === t).length;
+        }
+        function niceDay(iso) {
+            return new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        function niceDate(n) {
+            const d = entryDay(n);
+            return d ? niceDay(d) : (n.dateAdded || '');
+        }
+        function isStarterEntry(r) {
+            return !!(r && r.word && r.word.toLowerCase() === 'feasible' && r.examples && r.examples[0] &&
+                r.examples[0].en === STARTER_FEASIBLE.examples[0].en);
+        }
+        function setDailyGoal(v) {
+            const n = Math.max(1, Math.min(500, parseInt(v, 10) || 30));
+            appData.goalLog = appData.goalLog || {};
+            // Freeze the goal of earlier days so changing it now does not rewrite history.
+            appData.notebook.forEach(x => { const d = entryDay(x); if (d && d !== todayISO() && !appData.goalLog[d]) appData.goalLog[d] = appData.dailyTarget; });
+            appData.dailyTarget = n;
+            if (todayCount() > 0) appData.goalLog[todayISO()] = n;
+            saveStorage();
+            showToast('Daily goal set to ' + n + ' words.');
+        }
+        function onGoalSelect(v) {
+            const c = document.getElementById('goal-custom');
+            if (v === 'custom') { c.style.display = ''; c.value = appData.dailyTarget; c.focus(); return; }
+            c.style.display = 'none';
+            setDailyGoal(v);
+        }
+        function syncGoalControls() {
+            const sel = document.getElementById('goal-select'), c = document.getElementById('goal-custom');
+            if (!sel || !c || document.activeElement === c) return;
+            const t = String(appData.dailyTarget);
+            if ([...sel.options].some(o => o.value === t)) { sel.value = t; c.style.display = 'none'; }
+            else { sel.value = 'custom'; c.style.display = ''; c.value = t; }
+        }
+        function renderDailyLog() {
+            const box = document.getElementById('daily-log');
+            if (!box) return;
+            const counts = {};
+            appData.notebook.forEach(n => { const d = entryDay(n); if (d) counts[d] = (counts[d] || 0) + 1; });
+            const days = Object.keys(counts).sort().reverse();
+            if (!days.length) { box.innerHTML = '<p style="color: var(--text-muted); font-style: italic;">No words added yet. Your day-by-day totals will appear here.</p>'; return; }
+            const goalFor = d => (appData.goalLog && appData.goalLog[d]) || appData.dailyTarget;
+            const total = days.reduce((s, d) => s + counts[d], 0);
+            const best = Math.max.apply(null, days.map(d => counts[d]));
+            const rows = days.slice(0, 14).map(d => {
+                const c = counts[d], g = goalFor(d), met = c >= g;
+                return `<tr><td>${escapeHtml(niceDay(d))}${d === todayISO() ? ' (today)' : ''}</td><td><strong>${c}</strong></td><td>${g}</td><td class="${met ? 'ok' : 'miss'}">${met ? 'Goal met &#10003;' : 'Short by ' + (g - c)}</td></tr>`;
+            }).join('');
+            box.innerHTML = `<div class="log-stats"><div><strong>${days.length}</strong>days with words</div><div><strong>${total}</strong>words in total</div><div><strong>${best}</strong>best day</div><div><strong>${Math.round(total / days.length)}</strong>average per day</div></div>
+                <div class="table-wrap"><table class="notebook-table"><tr><th>Day</th><th>Words added</th><th>Goal</th><th>Result</th></tr>${rows}</table></div>
+                ${days.length > 14 ? '<p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 8px;">Showing the latest 14 days.</p>' : ''}`;
+        }
+
+        /* ---------- duplicate-word notice and notebook search ---------- */
+        function showLookupNotice(html) { const n = document.getElementById('lookup-notice'); n.innerHTML = html; n.style.display = 'block'; }
+        function hideLookupNotice() { const n = document.getElementById('lookup-notice'); if (n) n.style.display = 'none'; }
+        function viewPendingInNotebook() {
+            notebookQuery = pendingWord;
+            document.getElementById('nb-search').value = pendingWord;
+            hideLookupNotice();
+            switchView('notebook');
+            renderNotebookList();
+        }
+        function editPendingWord() {
+            const r = appData.researchLibrary.find(x => x.word.toLowerCase() === pendingWord.toLowerCase());
+            hideLookupNotice();
+            if (r) { document.getElementById('word-input').value = ''; openSelectionModal(r); }
+        }
+        function onNotebookSearch(v) { notebookQuery = v; renderNotebookList(); }
+        function researchFromSearch() {
+            const w = notebookQuery.trim(), inp = document.getElementById('word-input');
+            inp.value = w;
+            switchView('daily');
+            inp.focus();
+        }
+
+        /* ---------- optional cloud sync (Netlify Blobs through /.netlify/functions/sync) ---------- */
+        const SYNC_CFG_KEY = 'vv_sync_cfg';
+        let pushTimer = null;
+        function syncCfg() {
+            try { return Object.assign({ enabled: false, profile: '', pin: '' }, JSON.parse(localStorage.getItem(SYNC_CFG_KEY) || '{}')); }
+            catch (e) { return { enabled: false, profile: '', pin: '' }; }
+        }
+        function setSyncStatus(msg, bad) {
+            const el = document.getElementById('sync-status');
+            if (el) { el.textContent = msg; el.style.color = bad ? 'var(--accent-red)' : 'var(--text-muted)'; }
+        }
+        function initSyncUI() {
+            const c = syncCfg();
+            const p = document.getElementById('sync-profile'), e = document.getElementById('sync-enabled');
+            if (p) p.value = c.profile;
+            const pn = document.getElementById('sync-pin'); if (pn) pn.value = c.pin || '';
+            if (e) e.checked = !!c.enabled;
+            setSyncStatus(c.enabled && c.profile ? 'Sync is on for profile "' + c.profile + '".' : 'Sync is off.');
+        }
+        function saveSyncSettings() {
+            const profile = document.getElementById('sync-profile').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+            const enabled = document.getElementById('sync-enabled').checked;
+            if (enabled && !profile) { setSyncStatus('Type a profile name first (letters and numbers only).', true); return; }
+            const pin = document.getElementById('sync-pin').value.trim().slice(0, 40);
+            try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify({ enabled, profile, pin })); } catch (e) {}
+            document.getElementById('sync-profile').value = profile;
+            initSyncUI();
+            if (enabled) initialSyncCheck(true);
+        }
+        async function syncCall(body) {
+            const r = await fetch('/.netlify/functions/sync', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.assign({ passcode: aiCfg().passcode, profile: syncCfg().profile, pin: syncCfg().pin }, body))
+            });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+            return j;
+        }
+        function schedulePush() {
+            const c = syncCfg();
+            if (!c.enabled || !c.profile) return;
+            clearTimeout(pushTimer);
+            pushTimer = setTimeout(() => pushToCloud(false), 3000);
+        }
+        async function pushToCloud(manual) {
+            const c = syncCfg();
+            if (!c.profile) { setSyncStatus('Type a profile name and press Save first.', true); return; }
+            try {
+                await syncCall({ action: 'put', data: appData });
+                setSyncStatus('Saved to the cloud at ' + new Date().toLocaleTimeString() + '.');
+                if (manual) showToast('Saved to the cloud.');
+            } catch (e) { setSyncStatus('Cloud save failed: ' + e.message, true); if (manual) showToast('Cloud save failed: ' + e.message); }
+        }
+        function applyCloudData(data) {
+            appData = Object.assign({ notebook: [], researchLibrary: [], dailyCompleted: 0, dailyTarget: 30, savedPassageHtml: '' }, data);
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(appData)); } catch (e) {}
+            currentActiveResearch = appData.researchLibrary[0] || null;
+            const out = document.getElementById('passage-output');
+            if (appData.savedPassageHtml) { out.style.display = 'block'; out.innerHTML = appData.savedPassageHtml; }
+            updateUI();
+        }
+        async function pullFromCloud(manual) {
+            if (manual && !confirm('Replace the data on this device with the cloud copy?')) return;
+            try {
+                const j = await syncCall({ action: 'get' });
+                if (!j.found) { setSyncStatus('Nothing is saved in the cloud for this profile yet.', true); return; }
+                applyCloudData(j.data);
+                setSyncStatus('Loaded from the cloud at ' + new Date().toLocaleTimeString() + '.');
+                showToast('Loaded from the cloud.');
+            } catch (e) { setSyncStatus('Cloud load failed: ' + e.message, true); }
+        }
+        function removeSyncBanner() { const b = document.getElementById('sync-banner'); if (b) b.remove(); }
+        async function initialSyncCheck(afterEnable) {
+            const c = syncCfg();
+            if (!c.enabled || !c.profile) return;
+            try {
+                const j = await syncCall({ action: 'get' });
+                const cloudTime = j.found && j.data ? (j.data.updatedAt || 0) : 0, localTime = appData.updatedAt || 0;
+                if (!j.found) { await pushToCloud(false); setSyncStatus('No cloud copy exists for this name' + (c.pin ? ' and PIN' : '') + ' yet, so this device\'s data was saved as the first copy. If you expected older data, check the name' + (c.pin ? ' and PIN' : '') + '.'); return; }
+                if (cloudTime > localTime) {
+                    removeSyncBanner();
+                    const b = document.createElement('div');
+                    b.id = 'sync-banner';
+                    b.innerHTML = `<strong>Newer data found in the cloud</strong> (${j.data.notebook ? j.data.notebook.length : 0} words, saved ${new Date(cloudTime).toLocaleString()}). Load it on this device?
+                        <div class="notice-actions"><button class="btn" type="button" id="sync-load">Load cloud data</button><button class="btn btn-secondary" type="button" id="sync-keep">Keep this device's data</button></div>`;
+                    document.body.appendChild(b);
+                    document.getElementById('sync-load').onclick = () => { applyCloudData(j.data); removeSyncBanner(); setSyncStatus('Loaded from the cloud.'); showToast('Loaded from the cloud.'); };
+                    document.getElementById('sync-keep').onclick = () => { removeSyncBanner(); saveStorage(); pushToCloud(true); };
+                } else if (localTime > cloudTime) { await pushToCloud(false); }
+                else setSyncStatus('Sync is on for profile "' + c.profile + '". Everything is up to date.');
+            } catch (e) { setSyncStatus('Sync check failed: ' + e.message, true); }
+        }
+
+
+
+        async function lookupWord(force) {
+            const wordInput = document.getElementById('word-input');
+            const rawWord = wordInput.value.trim();
+            if (!rawWord) return;
+            hideLookupNotice();
+
+            // Already added or already researched? Tell the user instead of spending an AI call.
+            if (force !== true) {
+                const key = rawWord.toLowerCase().replace(/\s+/g, ' ');
+                const inNote = appData.notebook.find(n => n.word.toLowerCase() === key);
+                const inLib = appData.researchLibrary.find(r => r.word.toLowerCase() === key);
+                if (inNote || inLib) {
+                    pendingWord = inNote ? inNote.word : inLib.word;
+                    const when = inNote ? niceDate(inNote) : '';
+                    let html;
+                    if (inNote) {
+                        html = `<strong>"${escapeHtml(pendingWord)}"</strong> is already in your notebook${when ? ' (added ' + escapeHtml(when) + ')' : ''}.`
+                            + `<div class="notice-actions"><button class="btn btn-secondary" type="button" onclick="viewPendingInNotebook()">View in Notebook</button>`
+                            + (inLib ? `<button class="btn btn-secondary" type="button" onclick="editPendingWord()">Edit items</button>` : '')
+                            + `<button class="btn btn-secondary" type="button" onclick="lookupWord(true)">Research again</button></div>`;
+                    } else {
+                        html = `<strong>"${escapeHtml(pendingWord)}"</strong> was already researched and is saved in Back-page Research, but it is not in your notebook yet.`
+                            + `<div class="notice-actions"><button class="btn btn-secondary" type="button" onclick="editPendingWord()">Choose items for notebook</button>`
+                            + `<button class="btn btn-secondary" type="button" onclick="lookupWord(true)">Research again</button></div>`;
+                    }
+                    showLookupNotice(html);
+                    return;
+                }
+            }
+
+            const lookupBtn = document.getElementById('lookup-btn');
+            const originalBtnText = lookupBtn.innerHTML;
+
+            lookupBtn.disabled = true;
+            lookupBtn.innerHTML = `<span class="spinner" style="width: 14px; height: 14px; border-width: 2px;"></span> Researching...`;
+
+            try {
+                const result = await callAI({ task: 'lookup', word: rawWord });
+                const parsed = result.data;
+                showToast('Answered by ' + result.provider + ' (' + result.model + ')');
+                currentActiveResearch = parsed;
+
+                appData.researchLibrary = appData.researchLibrary.filter(
+                    r => r.word.toLowerCase() !== parsed.word.toLowerCase()
+                );
+                appData.researchLibrary.unshift(parsed);
+                saveStorage();
+
+                wordInput.value = '';
+                // Open the editorial checkbox modal directly as soon as lookup completes
+                openSelectionModal(parsed);
+            } catch (err) {
+                showToast(`Lookup notice: ${err.message}`);
+            } finally {
+                lookupBtn.disabled = false;
+                lookupBtn.innerHTML = originalBtnText;
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderTodayWordsList() {
+            const listContainer = document.getElementById('today-words-list');
+            if (!listContainer) return;
+
+            if (appData.researchLibrary.length === 0) {
+                listContainer.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem; font-style: italic;">Search any word above to open the instant selection modal and curate your notebook.</p>`;
+                return;
+            }
+
+            let html = `<div style="display: flex; flex-direction: column; gap: 10px;">`;
+            appData.researchLibrary.forEach((res, idx) => {
+                const isInNotebook = appData.notebook.some(n => n.word.toLowerCase() === res.word.toLowerCase());
+                html += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background-color: var(--surface-card); border: 1.5px solid var(--border-light); border-radius: 4px; flex-wrap: wrap; gap: 10px;">
+                        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                            <span style="font-weight: 700; color: var(--text-muted); font-size: 0.85rem;">${idx + 1}.</span>
+                            <strong style="font-family: var(--font-display); font-size: 1.15rem; text-transform: uppercase;">${escapeHtml(res.word)}</strong>
+                            <button type="button" class="speak-btn" data-say="${escapeHtml(res.word)}" title="Hear pronunciation" aria-label="Hear pronunciation">&#128266;</button>
+                            <span class="pos-badge">${escapeHtml(res.pos)}</span>
+                            <span style="font-size: 0.88rem; color: var(--text-muted);">${escapeHtml(res.englishMeanings[0] || '')}</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            ${isInNotebook
+                                ? `<span style="background-color: var(--accent-green); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 3px;">SAVED ✓</span>`
+                                : `<span style="font-size: 0.75rem; color: var(--text-muted);">Back-Page Only</span>`
+                            }
+                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="openSelectionModal(appData.researchLibrary[${idx}])">Select / Edit Items</button>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            listContainer.innerHTML = html;
+        }
+
+        function toggleCheckboxRow(rowEl, event) {
+            const modalCard = document.getElementById('select-modal-card');
+            const savedScrollTop = modalCard.scrollTop;
+
+            const cb = rowEl.querySelector('input[type="checkbox"]');
+            if (event.target !== cb) {
+                cb.checked = !cb.checked;
+            }
+            rowEl.classList.toggle('checked-row', cb.checked);
+
+            requestAnimationFrame(() => {
+                modalCard.scrollTop = savedScrollTop;
+            });
+        }
+
+        function openSelectionModal(wordObj = null) {
+            if (wordObj) {
+                currentActiveResearch = wordObj;
+            }
+            if (!currentActiveResearch) return;
+            const res = currentActiveResearch;
+
+            document.getElementById('modal-word-title').innerText = res.word;
+            document.getElementById('modal-speak').dataset.say = res.word;
+            document.getElementById('modal-word-pos').innerText = res.pos || "WORD";
+            document.getElementById('modal-word-phonetic').innerText = res.phonetic || "";
+
+            let listHtml = `<div class="modal-section-label">1. Example Sentences (4-5 simple examples):</div><div class="checkbox-group">`;
+
+            res.examples.forEach((ex, idx) => {
+                listHtml += `
+                    <div class="checkbox-item" onclick="toggleCheckboxRow(this, event)">
+                        <input type="checkbox" class="sel-item" data-type="example" data-index="${idx}">
+                        <div style="width: 100%;">
+                                                        <div style="font-size: 0.93rem; line-height: 1.5;">${escapeHtml(ex.en)}</div>
+                            ${ex.ur ? `<div class="example-urdu" style="font-size: 0.98rem;">${escapeHtml(ex.ur)}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            listHtml += `</div>`;
+
+            listHtml += `<div class="modal-section-label">2. English Meanings:</div><div class="checkbox-group">`;
+            res.englishMeanings.forEach((m, idx) => {
+                listHtml += `
+                    <div class="checkbox-item" onclick="toggleCheckboxRow(this, event)">
+                        <input type="checkbox" class="sel-item" data-type="english" data-index="${idx}">
+                        <div style="font-size: 0.92rem;">${escapeHtml(m)}</div>
+                    </div>
+                `;
+            });
+            listHtml += `</div>`;
+
+            listHtml += `
+                <div class="checkbox-item" style="margin-top: 18px; align-items: center; background: transparent; border: none; padding: 0;" onclick="toggleCheckboxRow(this, event)">
+                    <input type="checkbox" class="sel-item" data-type="urdu-all" style="margin-top: 0;">
+                    <span class="modal-section-label" style="margin: 0;">3. Include Urdu Meaning (Subtle Nastaliq):</span>
+                </div>
+                <div class="checkbox-item" style="margin-top: 8px; justify-content: flex-end;" onclick="toggleCheckboxRow(this.previousElementSibling, event)">
+                    <div class="urdu-text" style="width: 100%; text-align: right;">${res.urduMeanings.map(u => escapeHtml(u)).join(' ، ')}</div>
+                </div>
+            `;
+
+            listHtml += `<div class="syn-ant-grid">`;
+
+            listHtml += `<div><div class="modal-section-label" style="margin-top: 0;">4. Synonyms:</div><div class="pill-wrap">`;
+            res.synonyms.forEach((syn, idx) => {
+                listHtml += `
+                    <div class="pill-checkbox" onclick="toggleCheckboxRow(this, event)">
+                        <input type="checkbox" class="sel-item" data-type="synonym" data-index="${idx}">
+                        <span>${escapeHtml(syn)}</span>
+                    </div>
+                `;
+            });
+            listHtml += `</div></div>`;
+
+            listHtml += `<div><div class="modal-section-label" style="margin-top: 0;">5. Antonyms:</div><div class="pill-wrap">`;
+            res.antonyms.forEach((ant, idx) => {
+                listHtml += `
+                    <div class="pill-checkbox" onclick="toggleCheckboxRow(this, event)">
+                        <input type="checkbox" class="sel-item" data-type="antonym" data-index="${idx}">
+                        <span>${escapeHtml(ant)}</span>
+                    </div>
+                `;
+            });
+            listHtml += `</div></div>`;
+
+            listHtml += `</div>`;
+
+            const modalCard = document.getElementById('select-modal-card');
+            document.getElementById('modal-options-list').innerHTML = listHtml;
+            document.getElementById('select-modal').classList.add('open');
+            modalCard.scrollTop = 0;
+        }
+
+        function closeModal() {
+            document.getElementById('select-modal').classList.remove('open');
+        }
+
+        function confirmAddToNotebook() {
+            if (!currentActiveResearch) return;
+            const res = currentActiveResearch;
+
+            const selectedExamples = [];
+            const selectedEnglish = [];
+            let selectedUrdu = [];
+            const selectedSynonyms = [];
+            const selectedAntonyms = [];
+
+            document.querySelectorAll('#modal-options-list .sel-item').forEach(cb => {
+                if (cb.checked) {
+                    const type = cb.getAttribute('data-type');
+                    const idx = Number(cb.getAttribute('data-index'));
+                    if (type === 'example') selectedExamples.push(res.examples[idx]);
+                    if (type === 'english') selectedEnglish.push(res.englishMeanings[idx]);
+                    if (type === 'urdu-all') selectedUrdu = [...res.urduMeanings];
+                    if (type === 'synonym') selectedSynonyms.push(res.synonyms[idx]);
+                    if (type === 'antonym') selectedAntonyms.push(res.antonyms[idx]);
+                }
+            });
+
+            if (
+                selectedExamples.length === 0 &&
+                selectedEnglish.length === 0 &&
+                selectedUrdu.length === 0 &&
+                selectedSynonyms.length === 0 &&
+                selectedAntonyms.length === 0
+            ) {
+                showToast("Please tick at least one item to add to your notebook.");
+                return;
+            }
+
+            const notebookEntry = {
+                word: res.word,
+                pos: res.pos,
+                examples: selectedExamples,
+                englishMeanings: selectedEnglish,
+                urduMeanings: selectedUrdu,
+                synonyms: selectedSynonyms,
+                antonyms: selectedAntonyms,
+                dateAdded: new Date().toLocaleDateString(),
+                addedOn: todayISO()
+            };
+
+            const existingIdx = appData.notebook.findIndex(n => n.word.toLowerCase() === res.word.toLowerCase());
+            if (existingIdx !== -1) {
+                notebookEntry.addedOn = appData.notebook[existingIdx].addedOn || entryDay(appData.notebook[existingIdx]) || notebookEntry.addedOn;
+                notebookEntry.dateAdded = appData.notebook[existingIdx].dateAdded || notebookEntry.dateAdded;
+                ['learned', 'stage', 'nextReview', 'lastReviewed'].forEach(k => { if (appData.notebook[existingIdx][k] !== undefined) notebookEntry[k] = appData.notebook[existingIdx][k]; });
+                appData.notebook[existingIdx] = notebookEntry;
+                showToast(`Updated "${res.word}" in My Notebook!`);
+            } else {
+                appData.notebook.push(notebookEntry);
+                appData.goalLog = appData.goalLog || {};
+                appData.goalLog[todayISO()] = appData.dailyTarget;
+                showToast(`"${res.word}" added to Notebook (${todayCount()} today, goal ${appData.dailyTarget})!`);
+            }
+
+            saveStorage();
+            closeModal();
+        }
+
+        function removeNotebookWord(index) {
+            const removed = appData.notebook.splice(index, 1)[0];
+            saveStorage();
+            if (removed) showToast(`Removed "${removed.word}" from Notebook.`);
+        }
+
+        function filteredNotebookRows() {
+            const q = notebookQuery.trim().toLowerCase();
+            let rows = appData.notebook.map((item, idx) => ({ item, idx }));
+            if (nbStatus === 'learning') rows = rows.filter(r => !r.item.learned);
+            if (nbStatus === 'learned') rows = rows.filter(r => r.item.learned);
+            if (nbDay) rows = rows.filter(r => entryDay(r.item) === nbDay);
+            if (q) {
+                rows = rows.filter(({ item }) => [item.word].concat(item.englishMeanings || [], item.urduMeanings || [], item.synonyms || [], item.antonyms || []).join(' ').toLowerCase().includes(q));
+                rows.sort((a, b) => (b.item.word.toLowerCase() === q) - (a.item.word.toLowerCase() === q));
+            }
+            return rows;
+        }
+
+        function renderNotebookFilters() {
+            const box = document.getElementById('nb-filters');
+            if (!box) return;
+            const all = appData.notebook.length, learned = appData.notebook.filter(n => n.learned).length;
+            const counts = {};
+            appData.notebook.forEach(n => { const d = entryDay(n); if (d) counts[d] = (counts[d] || 0) + 1; });
+            const days = Object.keys(counts).sort().reverse();
+            if (nbDay && !counts[nbDay]) nbDay = '';
+            const chip = (key, label) => `<button type="button" class="chip ${nbStatus === key ? 'on' : ''}" onclick="setNbStatus('${key}')">${label}</button>`;
+            box.innerHTML = chip('all', `All (${all})`) + chip('learning', `Learning (${all - learned})`) + chip('learned', `Learned (${learned})`)
+                + `<select id="nb-day" class="input-text" onchange="setNbDay(this.value)" aria-label="Filter by day"><option value="">All days</option>`
+                + days.map(d => `<option value="${d}" ${d === nbDay ? 'selected' : ''}>${escapeHtml(niceDay(d))} (${counts[d]})</option>`).join('') + `</select>`;
+        }
+
+        function renderNotebookList() {
+            const container = document.getElementById('notebook-list-container');
+            const status = document.getElementById('nb-search-status');
+            const q = notebookQuery.trim().toLowerCase();
+            renderNotebookFilters();
+            const rows = filteredNotebookRows();
+            const filtered = !!(q || nbDay || nbStatus !== 'all');
+            if (status) {
+                if (!q) status.innerHTML = appData.notebook.length ? (filtered ? `Showing ${rows.length} of ${appData.notebook.length} words.` : `${appData.notebook.length} words in your notebook.`) : '';
+                else if (appData.notebook.some(n => n.word.toLowerCase() === q)) status.innerHTML = `<span class="found">&#10003; "${escapeHtml(notebookQuery.trim())}" is in your notebook.</span>`;
+                else if (rows.length) status.innerHTML = `"${escapeHtml(notebookQuery.trim())}" is not a saved word, but ${rows.length} ${rows.length === 1 ? 'entry mentions' : 'entries mention'} it.`;
+                else status.innerHTML = `<span class="missing">"${escapeHtml(notebookQuery.trim())}" is not in your notebook.</span> <button class="btn btn-secondary" type="button" style="padding: 4px 10px; font-size: 0.8rem;" onclick="researchFromSearch()">Research this word &rarr;</button>`;
+            }
+
+            if (appData.notebook.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); font-style: italic;">Your notebook is currently empty. Add words from Daily Assignment!</p>`;
+                return;
+            }
+            if (rows.length === 0) { container.innerHTML = filtered && !q ? `<p style="color: var(--text-muted); font-style: italic;">No words match these filters.</p>` : ''; return; }
+
+            let html = `<div class="table-wrap"><table class="notebook-table">
+                <tr>
+                    <th style="width: 16%;">Word</th>
+                    <th style="width: 34%;">Selected Meanings & Synonyms</th>
+                    <th style="width: 36%;">Selected Context Examples</th>
+                    <th style="width: 14%;">Action</th>
+                </tr>`;
+
+            rows.forEach(({ item, idx }) => {
+                const engHtml = item.englishMeanings.map(m => `<div style="margin-bottom: 4px;">• ${escapeHtml(m)}</div>`).join('');
+                const urduHtml = item.urduMeanings.length
+                    ? `<div class="urdu-text" style="font-size: 0.98rem; margin-top: 4px;">${item.urduMeanings.map(u => escapeHtml(u)).join(' ، ')}</div>`
+                    : '';
+                const synHtml = item.synonyms.length
+                    ? `<div style="font-size: 0.82rem; margin-top: 6px; color: var(--text-muted);"><strong>Syn:</strong> ${item.synonyms.map(s => escapeHtml(s)).join(', ')}</div>`
+                    : '';
+                const antHtml = item.antonyms.length
+                    ? `<div style="font-size: 0.82rem; color: var(--text-muted);"><strong>Ant:</strong> ${item.antonyms.map(a => escapeHtml(a)).join(', ')}</div>`
+                    : '';
+
+                const exHtml = item.examples.length
+                    ? item.examples.map(ex => `<div style="margin-bottom: 6px;">&bull; ${escapeHtml(ex.en)}</div>`).join('')
+                    : `<span style="color: var(--text-muted); font-style: italic;">—</span>`;
+
+                html += `
+                    <tr class="${item.learned ? 'row-learned' : ''}">
+                        <td>
+                            <strong style="font-family: var(--font-display); font-size: 1.05rem;">${escapeHtml(item.word)}</strong>
+                            <button type="button" class="speak-btn" data-say="${escapeHtml(item.word)}" title="Hear pronunciation" aria-label="Hear pronunciation">&#128266;</button><br>
+                            <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">${escapeHtml(item.pos)}</span>
+                            <div>${item.learned ? '<span class="tag-pill tag-learned">Learned</span>' : (isDue(item) ? '<span class="tag-pill tag-due">Due</span>' : '')}</div>
+                            <div class="wq-box" id="wq-${idx}" style="font-size: 0.8rem; margin-top: 6px;"></div>
+                        </td>
+                        <td>${engHtml}${urduHtml}${synHtml}${antHtml}</td>
+                        <td>${exHtml}</td>
+                        <td>
+                            <div class="row-actions">
+                                <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.78rem;" onclick="showWordQs(${idx})">Reading questions</button>
+                                <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.78rem;" onclick="toggleLearned(${idx})">${item.learned ? 'Undo learned' : 'Mark learned'}</button>
+                                <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.78rem; color: var(--accent-red);" onclick="removeNotebookWord(${idx})">Remove</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            html += `</table></div>`;
+            container.innerHTML = html;
+        }
+
+        /* ---------- reading questions that use a vocabulary word ---------- */
+        let WQ = null;
+        async function loadWQ() {
+            if (WQ) return WQ;
+            const r = await fetch('wq.json');
+            if (!r.ok) throw new Error('word index not found');
+            WQ = await r.json();
+            return WQ;
+        }
+        function wqKeys(word) {
+            const w = String(word || '').toLowerCase().trim().replace(/[^a-z\-]/g, '');
+            const k = [w];
+            if (w.endsWith('ing') && w.length > 6) k.push(w.slice(0, -3), w.slice(0, -3) + 'e');
+            if (w.endsWith('ed') && w.length > 5) k.push(w.slice(0, -2), w.slice(0, -1));
+            if (w.endsWith('ies')) k.push(w.slice(0, -3) + 'y');
+            else if (w.endsWith('s') && w.length > 4) k.push(w.slice(0, -1));
+            if (w.endsWith('ly') && w.length > 5) k.push(w.slice(0, -2));
+            if (w.endsWith('y')) k.push(w.slice(0, -1) + 'ies');
+            return k;
+        }
+        async function showWordQs(idx) {
+            const box = document.getElementById('wq-' + idx);
+            const item = appData.notebook[idx];
+            if (!box || !item) return;
+            if (box.dataset.open === '1') { box.innerHTML = ''; box.dataset.open = ''; return; }
+            box.dataset.open = '1';
+            box.textContent = 'Looking...';
+            try {
+                const d = await loadWQ();
+                let hit = null;
+                for (const k of wqKeys(item.word)) { if (d.w[k]) { hit = d.w[k]; break; } }
+                if (!hit) { box.innerHTML = '<span style="color: var(--text-muted);">No reading question uses this word yet.</span>'; return; }
+                const link = (code, i) => {
+                    const ref = d.r[code >> 1], id = ref.slice(2), asChoice = (code & 1) === 0;
+                    const url = ref[0] === 'e' ? '../cbe/index.html#q=' + encodeURIComponent(id) : '../papers.html#q=' + encodeURIComponent(id);
+                    return '<a href="' + url + '" target="_blank" rel="noopener" style="color: var(--accent, inherit); text-decoration: underline;">' + (asChoice ? 'Word-meaning question ' : 'Passage with this word ') + (i + 1) + '</a>';
+                };
+                box.innerHTML = '<div style="font-weight: 600; margin-bottom: 3px;">Reading questions with this word:</div>' + hit.map((c, i) => '<div>' + link(c, i) + '</div>').join('');
+            } catch (e) {
+                box.innerHTML = '<span style="color: var(--accent-red);">Could not load the word index (' + escapeHtml(e.message) + ').</span>';
+            }
+        }
+
+        function renderResearchLibrary() {
+            const container = document.getElementById('research-library-container');
+            if (appData.researchLibrary.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); font-style: italic;">No research entries stored yet.</p>`;
+                return;
+            }
+
+            let html = '';
+            appData.researchLibrary.forEach((res, idx) => {
+                html += `
+                    <div class="card" style="margin-bottom: 18px; background-color: var(--surface-card);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <h3 style="font-family: var(--font-display); font-size: 1.35rem; text-transform: uppercase;">
+                                ${escapeHtml(res.word)} <button type="button" class="speak-btn" data-say="${escapeHtml(res.word)}" title="Hear pronunciation" aria-label="Hear pronunciation">&#128266;</button> <span class="pos-badge" style="margin-left: 8px;">${escapeHtml(res.pos)}</span>
+                            </h3>
+                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.82rem;" onclick="openSelectionModal(appData.researchLibrary[${idx}])">+ Select for Notebook</button>
+                        </div>
+                        <div style="margin-top: 10px; font-size: 0.94rem;"><strong>English:</strong> ${res.englishMeanings.map(m => escapeHtml(m)).join('; ')}</div>
+                        <div style="margin-top: 6px;" class="urdu-text">${res.urduMeanings.map(u => escapeHtml(u)).join(' ، ')}</div>
+                        <div style="margin-top: 8px; font-size: 0.88rem; color: var(--text-muted);">
+                            <strong>Synonyms:</strong> ${res.synonyms.map(s => escapeHtml(s)).join(', ')} &nbsp;|&nbsp;
+                            <strong>Antonyms:</strong> ${res.antonyms.map(a => escapeHtml(a)).join(', ')}
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function flashDeck() {
+            let deck = appData.notebook;
+            if (revisionMode) {
+                deck = revisionDeck.map(w => appData.notebook.find(n => n.word === w)).filter(Boolean);
+                if (!deck.length) { revisionMode = false; deck = appData.notebook; }
+            }
+            if (!revisionMode && fcHideLearned) deck = deck.filter(n => !n.learned);
+            return deck;
+        }
+
+        function updateFlashcardView() {
+            const fcPos = document.getElementById('fc-pos');
+            const fcWord = document.getElementById('fc-word');
+            const fcContent = document.getElementById('fc-content');
+            const fcCounter = document.getElementById('fc-counter');
+            const review = document.getElementById('fc-review');
+            const modeEl = document.getElementById('fc-mode');
+            const deck = flashDeck();
+
+            if (modeEl) modeEl.innerHTML = revisionMode ? `<strong style="color: var(--accent-primary);">Revision mode:</strong> ${deck.length} left <button class="btn btn-secondary" type="button" style="padding: 3px 10px; font-size: 0.78rem; margin-left: 8px;" onclick="exitRevision()">Back to all words</button>` : '';
+            if (review) review.style.display = (revisionMode && cardRevealed && deck.length) ? 'flex' : 'none';
+
+            if (deck.length === 0) {
+                fcPos.innerText = "Ready";
+                fcWord.innerText = appData.notebook.length ? "All learned!" : "Add words first";
+                const fcSp0 = document.getElementById('fc-speak'); if (fcSp0) fcSp0.style.display = 'none';
+                fcContent.innerHTML = appData.notebook.length
+                    ? "Every word is marked as learned. Untick <strong>Hide words I have learned</strong> to see them again."
+                    : "Add words to <strong>My Notebook</strong> to practice active recall flashcards.";
+                fcCounter.innerText = "0 / 0";
+                return;
+            }
+
+            const total = deck.length;
+            const safeIdx = ((currentCardIndex % total) + total) % total;
+            const item = deck[safeIdx];
+
+            fcPos.innerText = item.pos;
+            fcWord.innerText = item.word;
+            const fcSp = document.getElementById('fc-speak'); if (fcSp) { fcSp.dataset.say = item.word; fcSp.style.display = ''; }
+            fcCounter.innerText = `${safeIdx + 1} / ${total}`;
+
+            if (!cardRevealed) {
+                fcContent.innerHTML = `<em style="color: var(--text-muted);">Click anywhere on this card to reveal your selected meanings, Urdu translation, and context sentence.</em>`;
+            } else {
+                let backHtml = "";
+                if (item.englishMeanings.length) {
+                    backHtml += `<div style="margin-bottom: 10px; text-align: left;"><strong>Meaning:</strong> ${item.englishMeanings.map(m => escapeHtml(m)).join('; ')}</div>`;
+                }
+                if (item.urduMeanings.length) {
+                    backHtml += `<div class="urdu-text" style="margin-bottom: 10px; text-align: center;">${item.urduMeanings.map(u => escapeHtml(u)).join(' ، ')}</div>`;
+                }
+                if (item.examples.length) {
+                    backHtml += `<div class="example-box" style="text-align: left;">"${escapeHtml(item.examples[0].en)}"</div>`;
+                }
+                if (item.synonyms.length) {
+                    backHtml += `<div style="font-size: 0.88rem; margin-top: 8px; text-align: left;"><strong>Synonyms:</strong> ${item.synonyms.map(s => escapeHtml(s)).join(', ')}</div>`;
+                }
+                fcContent.innerHTML = backHtml || "<em>No details selected.</em>";
+            }
+        }
+
+        function flipFlashcard() {
+            if (flashDeck().length === 0) return;
+            cardRevealed = !cardRevealed;
+            updateFlashcardView();
+        }
+
+        function nextFlashcard() {
+            if (flashDeck().length === 0) return;
+            currentCardIndex++;
+            cardRevealed = false;
+            updateFlashcardView();
+        }
+
+        function prevFlashcard() {
+            if (flashDeck().length === 0) return;
+            currentCardIndex--;
+            cardRevealed = false;
+            updateFlashcardView();
+        }
+
+        async function generatePassage() {
+            const output = document.getElementById('passage-output');
+            const btn = document.getElementById('passage-btn');
+
+            if (appData.notebook.length === 0) {
+                showToast("Please add words to My Notebook first!");
+                return;
+            }
+
+            btn.disabled = true;
+            output.style.display = 'block';
+            output.innerHTML = `<span class="spinner"></span> Crafting your 5-chapter SAT & IELTS revision passage weaving in all ${appData.notebook.length} notebook words...`;
+
+            const wordsList = appData.notebook.map(n => n.word).join(', ');
+            const prompt = `Write a cohesive, engaging 5-chapter reading revision passage (approximately 100 to 130 sentences total across the 5 chapters) designed for SAT Reading and IELTS mastery.
+Naturally weave in ALL of these target vocabulary words multiple times in rich context: ${wordsList}.
+Format the output cleanly using HTML <h3>Chapter 1: ...</h3> headings and <p>...</p> paragraphs.
+CRITICAL: Wrap every occurrence of any target vocabulary word (and its inflected forms) inside <mark>word</mark> tags. Do not include markdown backticks.`;
+
+            try {
+                const words = appData.notebook.map(n => n.word);
+                const total = 8;
+                let previous = '', htmlText = '';
+                for (let ch = 1; ch <= total; ch++) {
+                    output.innerHTML = `<span class="spinner"></span> Writing chapter ${ch} of ${total}...` + (htmlText ? '<hr>' + htmlText : '');
+                    const res = await callAI({ task: 'passage', words: words.filter((w, i) => ((i + ch) % 8) < 5), chapter: ch, total: total, previous: previous });
+                    htmlText += res.html + '\n';
+                    previous = res.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(-250);
+                }
+                output.innerHTML = htmlText;
+                appData.savedPassageHtml = htmlText;
+                saveStorage();
+                showToast("5-Chapter Revision Passage generated & saved!");
+            } catch (err) {
+                output.innerHTML = `<span style="color: var(--accent-red);">Could not generate passage right now: ${escapeHtml(err.message)}</span>`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function downloadCompleteHTMLSnapshot() {
+            try {
+                const cloneDoc = document.documentElement.cloneNode(true);
+
+                const snapshotScript = cloneDoc.querySelector('#embedded-snapshot-data');
+                if (snapshotScript) {
+                    snapshotScript.textContent = JSON.stringify(appData).replace(/<\/script>/gi, '<\\/script>');
+                }
+
+                const modalEl = cloneDoc.querySelector('#select-modal');
+                if (modalEl) modalEl.classList.remove('open');
+
+                const fullHtml = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+                const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+
+                const dateStamp = new Date().toISOString().slice(0, 10);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `VocabVault_StudyFile_${dateStamp}_${appData.notebook.length}words.html`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                showToast("Complete Study File (.html) downloaded with all saved progress!");
+            } catch (err) {
+                showToast("Export error: " + err.message);
+            }
+        }
+
+        function exportNotebookTXT() {
+            if (appData.notebook.length === 0) {
+                showToast("Your notebook is empty.");
+                return;
+            }
+            let content = "VOCABVAULT - PERSONAL CURATED NOTEBOOK\n";
+            content += "========================================\n\n";
+            appData.notebook.forEach((item, idx) => {
+                content += `${idx + 1}. ${item.word.toUpperCase()} (${item.pos})\n`;
+                if (item.englishMeanings.length) content += `   English: ${item.englishMeanings.join('; ')}\n`;
+                if (item.urduMeanings.length) content += `   Urdu: ${item.urduMeanings.join(', ')}\n`;
+                if (item.synonyms.length) content += `   Synonyms: ${item.synonyms.join(', ')}\n`;
+                if (item.antonyms.length) content += `   Antonyms: ${item.antonyms.join(', ')}\n`;
+                item.examples.forEach(ex => {
+                    content += `   - ${ex.en}\n`;
+                });
+                content += "\n";
+            });
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `VocabVault_Notebook_${new Date().toISOString().slice(0, 10)}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportBackupJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+            const a = document.createElement('a');
+            a.href = dataStr;
+            a.download = `VocabVault_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+        }
+
+        function resetCurrentSession() {
+            try { localStorage.removeItem(STORE_KEY); sessionStorage.removeItem('vocabvault_live_session'); } catch (e) {}
+            appData = {
+                notebook: [],
+                researchLibrary: [],
+                dailyCompleted: 0,
+                dailyTarget: 30,
+                savedPassageHtml: ""
+            };
+            currentActiveResearch = null;
+            document.getElementById('passage-output').style.display = 'none';
+            document.getElementById('passage-output').innerHTML = '';
+            updateUI();
+            showToast("Session reset to a fresh slate.");
+        }
+
+        window.onload = function () {
+            loadStorage();
+            initSyncUI();
+            initialSyncCheck();
+        };
+    </script>
+<script>(function(){function ap(){var t='bluebook';try{t=localStorage.getItem('sat_theme')||'bluebook'}catch(e){}document.body.setAttribute('data-theme',t)}ap();addEventListener('storage',function(e){if(e.key==='sat_theme')ap()});addEventListener('focus',ap);document.addEventListener('visibilitychange',ap)})();</script>
+<script src="../report.js"></script></body>
+</html>
