@@ -9,7 +9,7 @@ html[data-theme=paper] body{background-image:linear-gradient(#eadfb0 1px,transpa
 html[data-theme=paper] .top{background:#e8dbab;border-bottom:3px dashed #14212b}
 html[data-theme=paper] .card,html[data-theme=paper] .tile,html[data-theme=paper] .side,html[data-theme=paper] .qbox{border:2px solid #14212b;border-radius:0;box-shadow:5px 5px 0 #14212b}
 html[data-theme=paper] .btn{border-radius:0;box-shadow:2px 2px 0 #14212b}html[data-theme=paper] .card h3{font-family:'Space Mono',Consolas,monospace}
-html[data-theme=dark]{--bg:#14171c;--bg2:#1c2027;--tx:#e8eaee;--mu:#9aa1ad;--ln:#2e343e;--ac:#6ea0ff;--acx:#0b1220;--ok:#46c36f;--no:#ff7a80;--wa:#e0a040;--card:#1a1e25}
+html[data-theme=dark]{--bg:#12141c;--bg2:#1f2330;--tx:#e8eaee;--mu:#9aa1ad;--ln:#2e343e;--ac:#6ea0ff;--acx:#0b1220;--ok:#46c36f;--no:#ff7a80;--wa:#e0a040;--card:#1a1d29}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif}
 a{color:var(--ac)}button{font:inherit;cursor:pointer}
 .top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:2px solid var(--tx);display:flex;align-items:center;gap:6px;padding:8px 14px;flex-wrap:wrap}
@@ -156,7 +156,7 @@ function paint(){
   var id=R.list[R.idx],q=QI[id],test=R.mode==='test',chk=R.checked&&R.checked[id];
   var head=test?'<b>'+esc(R.ex.name)+' · '+MN[R.mods[R.mi]]+'</b>':'<b>'+esc(R.title)+'</b>';
   var h='<div class="qh">'+head+'<span class="sp" style="flex:1"></span><span class="tm" id="tm">'+(test?fmt(MT[R.mods[R.mi]]-Math.floor((Date.now()-R.t0)/1000)):'0:00')+'</span></div>';
-  h+='<div class="run"><div><div class="qh"><span class="qn">'+(R.idx+1)+'</span><span class="chip">'+esc(FI[q.f].short)+' · '+MS[q.mod]+' · Q'+q.n+'</span>'+(R.mode==='practice'&&q.dom?'<span class="chip">'+esc(q.dom)+'</span>':'')+(q.isnew?'<span class="chip wa">not in College Board banks</span>':'')+'<span style="flex:1"></span><button class="btn s" id="mk">'+(R.marks[id]?'Unmark':'Mark for review')+'</button></div>';
+  h+='<div class="run"><div><div class="qh"><span class="qn">'+(R.idx+1)+'</span><span class="chip">'+esc(FI[q.f].short)+' · '+MS[q.mod]+' · Q'+q.n+'</span>'+(R.mode==='practice'&&q.dom?'<span class="chip">'+esc(q.dom)+'</span>':'')+(q.isnew?'<span class="chip wa">not in College Board banks</span>':'')+'<span style="flex:1"></span>'+(q.mod[0]==='m'?'<button class="btn s" data-st="calc">Calculator</button><button class="btn s" data-st="ref">Reference</button>':'')+'<button class="btn s" id="mk">'+(R.marks[id]?'Unmark':'Mark for review')+'</button></div>';
   h+='<div class="qbox"><img id="qimg" data-q="'+id+'" alt="Loading the question..." width="'+q.w+'" style="min-height:60px"></div>';
   if(isMC(q)){h+='<div class="opts">'+['A','B','C','D'].map(function(L){var c='opt';if(R.ans[id]===L)c+=' sel';if(R.cx[id+L])c+=' cx';if(chk){if(L===q.a)c+=' good';else if(R.ans[id]===L)c+=' bad'}return '<button class="'+c+'" data-o="'+L+'" '+(chk?'disabled':'')+'>'+L+'</button>'}).join('')+'<span class="tip">Right-click (or long-press) a letter to cross it out.</span></div>'}
   else{h+='<div class="opts"><input type="text" id="fi" placeholder="Type your answer" value="'+esc(R.ans[id]||'')+'" '+(chk?'disabled':'')+' style="width:230px;font-size:18px"><span class="tip">Numbers, decimals or fractions like 3/4</span></div>'}

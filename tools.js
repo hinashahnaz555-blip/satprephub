@@ -7,7 +7,7 @@ if(window.__satTools)return;window.__satTools=1;
 var dark=function(){try{return localStorage.getItem('sat_theme')==='dark'}catch(e){return false}};
 var css=document.createElement('style');
 css.textContent='\
-.st-fab{position:fixed;right:14px;bottom:14px;z-index:99990;display:flex;gap:8px;font-family:system-ui,Segoe UI,Arial,sans-serif}\
+.st-fab{position:fixed;right:14px;bottom:64px;z-index:99990;display:flex;gap:8px;font-family:system-ui,Segoe UI,Arial,sans-serif}\
 .st-fab button{border:1px solid #1a1a1a;background:#fff;color:#111;border-radius:22px;padding:9px 15px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}\
 .st-fab button:hover{background:#f1f1f1}\
 .st-fab button[aria-pressed=true]{background:#1b4fd8;color:#fff;border-color:#1b4fd8}\
@@ -18,13 +18,22 @@ css.textContent='\
 .st-hd{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#111;color:#fff;font-weight:700;font-size:13px;cursor:move;user-select:none}\
 .st-hd button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer;line-height:1}\
 .st-bd{flex:1;overflow:auto;position:relative}\
-#st-ref{right:20px;top:70px;width:min(430px,94vw);height:min(600px,80vh)}\
-.st-ref{padding:12px 16px;font-size:14px;line-height:1.5}\
-.st-ref h4{margin:12px 0 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#555}\
-.st-dk .st-ref h4{color:#aaa}\
-.st-ref table{width:100%;border-collapse:collapse}.st-ref td{padding:5px 6px;border-bottom:1px solid #ddd;vertical-align:middle}\
-.st-dk .st-ref td{border-color:#444}\
-.st-ref svg{max-width:100%}\
+#st-ref{right:20px;top:70px;width:min(540px,96vw);max-height:88vh;border:3px solid #14212b;border-radius:0;box-shadow:6px 6px 0 #14212b;background:#fdf7dd;color:#14212b}\
+#st-ref .st-hd{background:#17577e;color:#fff;font:700 12px/1 "Space Mono",ui-monospace,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase;padding:12px 14px}\
+#st-ref .st-hd small{font-weight:400;opacity:.9;margin-left:6px;font-size:11px}\
+#st-ref .st-hd button{border:2px solid #fff;width:34px;height:34px;font-size:22px;border-radius:0}\
+#st-ref .st-bd{min-height:0}\
+.st-ref{padding:14px 20px 18px}\
+.st-rg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px}\
+.st-rg figure{margin:0;text-align:center}\
+.st-rg svg{width:100%;max-width:116px;height:auto;color:#14212b}\
+.st-rg figcaption{font:italic 14px/1.3 Georgia,"Times New Roman",serif;margin-top:2px;min-height:36px}\
+.st-rg sup{font-size:.7em;line-height:0}\
+.stf{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;vertical-align:middle;font-size:.82em}.stf>i{font-style:normal;padding:0 2px}.stf>i:first-child{border-bottom:1px solid currentColor}\
+.st-rl{border:0;border-top:2px solid #14212b;margin:14px 0 12px}\
+.st-rf{font:13px/1.6 "Space Mono",ui-monospace,Consolas,monospace;margin:0 0 6px}\
+.st-dk #st-ref{background:#1d2027;color:#e6ecf2;border-color:#6f8296;box-shadow:6px 6px 0 #000}.st-dk .st-rg svg{color:#e6ecf2}.st-dk .st-rl{border-color:#6f8296}\
+html.st-calcon [data-st=calc],html.st-calcon #cb2,html.st-refon [data-st=ref],html.st-refon #rf{background:#17577e!important;color:#fff!important;border-color:#14212b!important}\
 /* docked calculator */\
 #st-calc{position:fixed;left:0;top:0;bottom:0;width:var(--stw,460px);z-index:99991;background:#fff;color:#111;border-right:3px solid #111;display:none;flex-direction:column;font-family:system-ui,Segoe UI,Arial,sans-serif}\
 .st-dk #st-calc{background:#1d2027;color:#eee;border-color:#666}\
@@ -379,6 +388,8 @@ function showMode(m){
 function openCalc(open){
  var c=document.getElementById('st-calc'),b=document.getElementById('st-bc');
  c.style.display=open?'flex':'none';
+ document.documentElement.classList.toggle('st-calcon',!!open);
+ document.querySelectorAll('[data-st=calc],#cb2').forEach(function(x){x.setAttribute('aria-pressed',open?'true':'false')});
  document.documentElement.classList.toggle('st-dockon',!!open&&window.innerWidth>760);
  b.setAttribute('aria-pressed',open?'true':'false');
  if(open){setW(stw);th();showMode(mode);window.dispatchEvent(new Event('resize'))}else window.dispatchEvent(new Event('resize'));
@@ -386,16 +397,16 @@ function openCalc(open){
 function mk(){
  if(document.getElementById('st-fab'))return;
  var d=document.createElement('div');d.className='st-fab';d.id='st-fab';
- d.innerHTML='<button id="st-bc" aria-pressed="false" title="Graphing calculator">Calculator</button><button id="st-br" title="SAT Math reference sheet">Formulas</button>';
+ d.innerHTML='<button id="st-bc" aria-pressed="false" title="Graphing calculator">Calculator</button><button id="st-br" aria-pressed="false" title="SAT Math reference sheet">Reference</button>';
  document.body.appendChild(d);
  var c=document.createElement('div');c.id='st-calc';
  c.innerHTML='<div class="st-ch"><span>Graphing calculator</span><span class="sp"></span><span class="st-seg"><button type="button" data-m="desmos" aria-pressed="false">Desmos</button><button type="button" data-m="built" aria-pressed="true">Built-in</button></span><button class="st-x" type="button" title="Close" aria-label="Close calculator">&times;</button></div><div class="st-body"><div id="st-dm" style="display:none"></div><div id="st-bi"></div></div><div id="st-rz" title="Drag to change the width"></div>';
  document.body.appendChild(c);
  var r=document.createElement('div');r.className='st-pan';r.id='st-ref';
- r.innerHTML='<div class="st-hd"><span>Reference sheet</span><button data-x>&times;</button></div><div class="st-bd"><div class="st-ref">'+REF+'</div></div>';
+ r.innerHTML='<div class="st-hd"><span>Reference<small>&middot; drag to move</small></span><button data-x aria-label="Close reference">&times;</button></div><div class="st-bd"><div class="st-ref">'+REF+'</div></div>';
  document.body.appendChild(r);
  [r].forEach(function(p){
-  p.querySelector('[data-x]').onclick=function(){p.style.display='none'};
+  p.querySelector('[data-x]').onclick=function(){toggleRef(false)};
   var h=p.querySelector('.st-hd'),sx,sy,ox,oy,mv=false;
   h.addEventListener('pointerdown',function(e){if(e.target.closest('button,a'))return;mv=true;var b=p.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=b.left;oy=b.top;h.setPointerCapture(e.pointerId)});
   h.addEventListener('pointermove',function(e){if(!mv)return;p.style.left=Math.max(0,ox+e.clientX-sx)+'px';p.style.top=Math.max(0,oy+e.clientY-sy)+'px';p.style.right='auto'});
@@ -408,50 +419,66 @@ function mk(){
  rz.addEventListener('pointerdown',function(e){rm=true;rx=e.clientX;rw=stw;rz.setPointerCapture(e.pointerId);e.preventDefault()});
  rz.addEventListener('pointermove',function(e){if(rm){setW(rw+e.clientX-rx);if(built)built.redraw()}});
  rz.addEventListener('pointerup',function(){rm=false;window.dispatchEvent(new Event('resize'))});
- document.getElementById('st-br').onclick=function(){var p=document.getElementById('st-ref');p.style.display=p.style.display==='flex'?'none':'flex';th()};
+ document.getElementById('st-br').onclick=function(){toggleRef()};
  document.getElementById('st-bc').onclick=function(){openCalc(c.style.display!=='flex')};
  window.addEventListener('resize',function(){if(c.style.display==='flex')document.documentElement.classList.toggle('st-dockon',window.innerWidth>760)});
 }
 function th(){document.documentElement.classList.toggle('st-dk',dark());document.body.classList.toggle('st-dk',dark())}
-/* Desmos: loads from desmos.com. If the site cannot reach it (blocked, offline), the built-in calculator is used. */
+/* Desmos: the College Board test version is shown in a frame. If the site cannot reach desmos.com, the built-in calculator is used. */
 function loadDesmos(){
  var box=document.getElementById('st-dm');
  if(desmosState===2||desmosState===1)return;
  if(desmosState===3){showMode('built');return}
  desmosState=1;
  box.innerHTML='<div class="bi-note" id="st-dn">Loading Desmos...</div>';
- var done=false;
+ var done=false,URL_='https://www.desmos.com/testing/digital-sat/graphing',ctl=window.AbortController?new AbortController():null;
  function fail(){if(done)return;done=true;desmosState=3;box.innerHTML='';showFallback()}
  function showFallback(){
   var c=document.getElementById('st-calc');
   if(c&&c.style.display==='flex'&&mode==='desmos'){showMode('built');var n=document.createElement('div');n.className='bi-note';n.textContent='Desmos cannot load here, so the built-in calculator is shown. It works the same way for lines, curves and points.';var top=document.querySelector('#st-bi .bi');if(top)top.insertBefore(n,top.firstChild);setTimeout(function(){n.remove();if(built)built.redraw()},9000)}
  }
- var t=setTimeout(fail,6000);
- var s=document.createElement('script');
- s.src='https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6';
- s.onload=function(){if(done)return;try{clearTimeout(t);done=true;desmosState=2;box.innerHTML='';var el=document.createElement('div');el.style.cssText='position:absolute;inset:0';box.appendChild(el);
-   window.__desmos=Desmos.GraphingCalculator(el,{keypad:true,expressions:true,settingsMenu:true,zoomButtons:true})}catch(e){done=false;fail()}};
- s.onerror=function(){clearTimeout(t);fail()};document.head.appendChild(s);
+ var t=setTimeout(function(){if(ctl)try{ctl.abort()}catch(e){}fail()},6000);
+ fetch(URL_,{mode:'no-cors',signal:ctl?ctl.signal:undefined}).then(function(){
+  if(done)return;clearTimeout(t);done=true;desmosState=2;box.innerHTML='';
+  var f=document.createElement('iframe');f.src=URL_;f.title='Desmos graphing calculator';f.setAttribute('allow','fullscreen');
+  f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff';box.appendChild(f);
+ }).catch(function(){clearTimeout(t);fail()});
 }
-var tri='<svg width="120" height="70" viewBox="0 0 120 70"><polygon points="8,62 112,62 8,8" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="6" y="6" font-size="10" fill="currentColor">30-60-90</text><text x="52" y="76" font-size="11" fill="currentColor">x&#8730;3</text><text x="-2" y="38" font-size="11" fill="currentColor">x</text><text x="62" y="30" font-size="11" fill="currentColor">2x</text></svg>';
-var tri2='<svg width="100" height="70" viewBox="0 0 100 70"><polygon points="8,62 62,62 8,8" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="22" y="76" font-size="11" fill="currentColor">s</text><text x="-2" y="38" font-size="11" fill="currentColor">s</text><text x="38" y="30" font-size="11" fill="currentColor">s&#8730;2</text></svg>';
-var REF='<h4>Geometry</h4><table>\
-<tr><td>Circle</td><td>A = &pi;r&sup2; &nbsp; C = 2&pi;r</td></tr>\
-<tr><td>Rectangle</td><td>A = &#8467;w</td></tr>\
-<tr><td>Triangle</td><td>A = &frac12;bh</td></tr>\
-<tr><td>Pythagorean theorem</td><td>a&sup2; + b&sup2; = c&sup2;</td></tr></table>\
-<h4>Special right triangles</h4><table><tr><td>'+tri+'</td><td>'+tri2+'</td></tr></table>\
-<h4>Volume</h4><table>\
-<tr><td>Rectangular prism</td><td>V = &#8467;wh</td></tr>\
-<tr><td>Cylinder</td><td>V = &pi;r&sup2;h</td></tr>\
-<tr><td>Sphere</td><td>V = &frac43;&pi;r&sup3;</td></tr>\
-<tr><td>Cone</td><td>V = &frac13;&pi;r&sup2;h</td></tr>\
-<tr><td>Pyramid</td><td>V = &frac13;&#8467;wh</td></tr></table>\
-<h4>Facts</h4><ul style="margin:4px 0 0 18px;padding:0">\
-<li>The number of degrees of arc in a circle is 360.</li>\
-<li>The number of radians of arc in a circle is 2&pi;.</li>\
-<li>The sum of the angles in a triangle is 180 degrees.</li></ul>';
+var L='fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"',DS='fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"';
+function T(x,y,t,a){return '<text x="'+x+'" y="'+y+'" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor"'+(a?' text-anchor="'+a+'"':'')+'>'+t+'</text>'}
+function SV(b){return '<svg viewBox="0 0 100 76" aria-hidden="true">'+b+'</svg>'}
+function fr(n,d){return '<span class="stf"><i>'+n+'</i><i>'+d+'</i></span>'}
+var F=[
+[SV('<circle cx="50" cy="38" r="28" '+L+'/><circle cx="50" cy="38" r="2" fill="currentColor"/><path d="M50 38H78" '+L+'/>'+T(62,34,'r')),'A = &pi;r<sup>2</sup><br>C = 2&pi;r'],
+[SV('<rect x="14" y="22" width="72" height="36" '+L+'/>'+T(50,17,'&#8467;','middle')+T(92,44,'w')),'A = &#8467;w'],
+[SV('<polygon points="50,8 14,62 86,62" '+L+'/><path d="M50 8V62" '+DS+'/>'+T(54,38,'h')+T(50,74,'b','middle')),'A = '+fr(1,2)+'bh'],
+[SV('<polygon points="16,10 16,62 84,62" '+L+'/><path d="M16 54H24V62" '+L+'/>'+T(7,40,'b')+T(50,74,'a','middle')+T(56,32,'c')),'c<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup>'],
+[SV('<polygon points="10,62 88,62 88,18" '+L+'/><path d="M80 62V54H88" '+L+'/>'+T(34,36,'2x')+T(93,44,'x')+T(50,74,'x&#8730;3','middle')+'<text x="22" y="58" font-size="8" fill="currentColor">30&deg;</text><text x="64" y="30" font-size="8" fill="currentColor">60&deg;</text>'),'Special right triangle'],
+[SV('<polygon points="14,62 70,62 14,6" '+L+'/><path d="M14 54H22V62" '+L+'/>'+T(6,36,'s')+T(42,74,'s','middle')+T(46,28,'s&#8730;2')+'<text x="52" y="58" font-size="8" fill="currentColor">45&deg;</text><text x="18" y="22" font-size="8" fill="currentColor">45&deg;</text>'),'Special right triangle'],
+[SV('<rect x="12" y="30" width="46" height="32" '+L+'/><polygon points="12,30 30,16 76,16 58,30" '+L+'/><polygon points="58,30 76,16 76,48 58,62" '+L+'/>'+T(35,74,'&#8467;','middle')+T(70,64,'w')+T(82,38,'h')),'V = &#8467;wh'],
+[SV('<ellipse cx="50" cy="16" rx="24" ry="7" '+L+'/><path d="M26 16V60M74 16V60" '+L+'/><path d="M26 60A24 7 0 0 0 74 60" '+L+'/><path d="M26 60A24 7 0 0 1 74 60" '+DS+'/><path d="M50 16H74" '+DS+'/>'+T(58,13,'r')+T(80,42,'h')),'V = &pi;r<sup>2</sup>h'],
+[SV('<circle cx="50" cy="38" r="28" '+L+'/><path d="M22 38A28 8 0 0 0 78 38" '+L+'/><path d="M22 38A28 8 0 0 1 78 38" '+DS+'/><path d="M50 38H78" '+DS+'/><circle cx="50" cy="38" r="1.8" fill="currentColor"/>'+T(62,34,'r')),'V = '+fr(4,3)+'&pi;r<sup>3</sup>'],
+[SV('<path d="M50 6L22 60M50 6L78 60" '+L+'/><path d="M22 60A28 8 0 0 0 78 60" '+L+'/><path d="M22 60A28 8 0 0 1 78 60" '+DS+'/><path d="M50 6V60M50 60H78" '+DS+'/>'+T(54,36,'h')+T(62,57,'r')),'V = '+fr(1,3)+'&pi;r<sup>2</sup>h'],
+[SV('<path d="M46 6L12 60M46 6L62 60M46 6L84 46M12 60H62L84 46" '+L+'/><path d="M12 60L34 46H84M46 6L34 46M46 6V54" '+DS+'/>'+T(37,73,'&#8467;','middle')+T(80,62,'w')+T(40,34,'h')),'V = '+fr(1,3)+'&#8467;wh']
+];
+var REF='<div class="st-rg">'+F.map(function(f){return '<figure>'+f[0]+'<figcaption>'+f[1]+'</figcaption></figure>'}).join('')+'</div><hr class="st-rl"><p class="st-rf">The number of degrees of arc in a circle is 360.</p><p class="st-rf">The number of radians of arc in a circle is 2&pi;.</p><p class="st-rf">The sum of the measures in degrees of the angles of a triangle is 180.</p>';
+function toggleRef(open){
+ var p=document.getElementById('st-ref');if(!p)return;
+ var on=open===undefined?p.style.display!=='flex':!!open;
+ p.style.display=on?'flex':'none';th();
+ document.documentElement.classList.toggle('st-refon',on);
+ document.querySelectorAll('[data-st=ref],#rf,#st-br').forEach(function(x){x.setAttribute('aria-pressed',on?'true':'false')});
+}
+/* any button with data-st="calc" or data-st="ref" works the same on every page; links to desmos.com/calculator open the docked calculator instead of a new tab */
+document.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ var a=t.closest('a[href*="desmos.com/calculator"]');
+ if(a){e.preventDefault();e.stopPropagation();openCalc(true);return}
+ var b=t.closest('[data-st]');
+ if(b){e.preventDefault();var c=document.getElementById('st-calc');if(b.dataset.st==='calc')openCalc(!c||c.style.display!=='flex');else if(b.dataset.st==='ref')toggleRef()}
+},true);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){mk();th()});else{mk();th()}
 window.addEventListener('storage',th);window.addEventListener('focus',th);
+window.__stRef={open:function(){toggleRef(true)},close:function(){toggleRef(false)},toggle:function(){toggleRef()},isOpen:function(){var p=document.getElementById('st-ref');return !!p&&p.style.display==='flex'}};
 window.__stCalc={open:function(){openCalc(true)},close:function(){openCalc(false)},isOpen:function(){var c=document.getElementById('st-calc');return !!c&&c.style.display==='flex'},toggle:function(){var c=document.getElementById('st-calc');if(c)openCalc(c.style.display!=='flex')}};
 })();
