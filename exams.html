@@ -3,7 +3,11 @@
 <meta name="claude:search" content="A digital SAT practice site with 167 additional practice tests and 15,221 questions. You take timed modules or practise in sets, then read why each choice is right or wrong and which keywords to use. It tracks mistakes, traps, speed and progress. Pale blue and navy test look with paper and dark themes, similar to Bluebook or a question bank.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=Noto+Sans:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap">
 <style>:root{color-scheme:light;--bg:#fff;--ink:#14161f;--mut:#565b6e;--line:#b9bdca;--edge:#14161f;--pan:#f3f4fa;--top:#e8ecf8;--navy:#1a2060;--navt:#fff;--act:#1d4ed8;--acti:#fff;--soft:#dfe9ff;--ok:#146c36;--okb:#e6f4ea;--no:#b91c1c;--nob:#fdeaea;--y:#fff0a3;--b:#cfe5ff;--p:#ffd3ec;--kw:#ffe873;--pic:#fff;--mono:"Space Mono",Consolas,"Courier New",monospace;--ser:Georgia,"Noto Serif",serif;--san:"Noto Sans","Segoe UI",system-ui,sans-serif}
-:root[data-th=paper]{--bg:#fbf6ea;--ink:#2a241a;--mut:#665c49;--line:#cfc4ab;--edge:#3b3324;--pan:#f3ecd9;--top:#efe5cc;--navy:#4a3a22;--navt:#fffaf0;--act:#7a4a12;--acti:#fffaf0;--soft:#ecdcb9;--okb:#e7efd8;--nob:#f8e0d6;--pic:#fffdf6}
+:root[data-th=paper]{--bg:#fdf7dd;--ink:#14212b;--mut:#52606b;--line:#cdbd86;--edge:#14212b;--pan:#f0e5bd;--top:#e8dbab;--navy:#17577e;--navt:#fff;--act:#17577e;--acti:#fff;--soft:#d4e6f2;--okb:#dcefdf;--nob:#f8dfdb;--pic:#fffdf0;--y:#ffe36b}
+:root[data-th=paper] body{background-color:#f6eec9;background-image:linear-gradient(#eadfb0 1px,transparent 1px),linear-gradient(90deg,#eadfb0 1px,transparent 1px);background-size:26px 26px}
+:root[data-th=paper] .fig,:root[data-th=paper] .test,:root[data-th=paper] .qc,:root[data-th=paper] details.box,:root[data-th=paper] .card,:root[data-th=paper] .kwp{background:var(--bg);box-shadow:5px 5px 0 #14212b}
+:root[data-th=paper] .test,:root[data-th=paper] .qc{border:2px solid #14212b}:root[data-th=paper] .b{box-shadow:2px 2px 0 #14212b}:root[data-th=paper] .seg .b,:root[data-th=paper] .seg{box-shadow:none}
+:root[data-th=paper] .qh,:root[data-th=paper] nav.top{background:var(--top)}
 :root[data-th=dark]{color-scheme:dark;--bg:#12141c;--ink:#e9ebf3;--mut:#a7adc0;--line:#3d4357;--edge:#8f97b3;--pan:#1b1e2a;--top:#191d2e;--navy:#2a3272;--navt:#fff;--act:#8fabff;--acti:#0d1020;--soft:#28345e;--ok:#79d99b;--okb:#16301f;--no:#ff9d95;--nob:#3b1b1d;--y:#6b5a12;--b:#1f4f80;--p:#78305c;--kw:#7a6400;--pic:#1a1c25}
 *{box-sizing:border-box;min-width:0}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--san);overflow-x:clip}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,36px);line-height:1.15;text-wrap:balance}h2{font-size:22px;line-height:1.25}h3{font-size:17px;line-height:1.35}
@@ -99,7 +103,7 @@ let D,Q={},T=[],T0=[],U=[],GRP={},IM={},urls={},DD=null;
 /* ---------- saved state ---------- */
 const KEY='satpp1';let S={log:[],ses:{},notes:{},set:{lab:0,tr:0,th:'blue'},rep:{},sv:{}},dirty=new Set(),cloud=null,syncMsg='Saved in this browser.';
 const load=()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.log)S=Object.assign(S,x)}catch(e){}};
-const satTh=()=>{let t='bluebook';try{t=localStorage.getItem('sat_theme')||'bluebook'}catch(e){}return t=='bluebook'?'blue':t};
+const satTh=()=>{let t='paper';try{t=localStorage.getItem('sat_theme')||'paper'}catch(e){}return t=='bluebook'?'blue':t};
 const theme=()=>document.documentElement.dataset.th=satTh();
 addEventListener('storage',e=>{if(e.key=='sat_theme')theme()});addEventListener('focus',theme);document.addEventListener('visibilitychange',theme);
 /* links with the College Board banks */
