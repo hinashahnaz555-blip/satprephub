@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="white"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Math Question Bank</title><script>try{var t=localStorage.getItem("sat_theme");document.documentElement.dataset.theme=({bluebook:"white",paper:"bluebook",dark:"dark"})[t]||"white"}catch(e){}</script>
+<html lang="en" data-theme="white"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Math Question Bank</title><script>try{var t=localStorage.getItem("sat_theme")||"paper";document.documentElement.dataset.theme=({bluebook:"white",paper:"bluebook",dark:"dark"})[t]||"white"}catch(e){}</script>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-:root,:root[data-theme="bluebook"]{--bg:#f5efdc;--grid:#e9dfc2;--bar:#e5d8bb;--card:#fcf7ea;--ink:#14212b;--mute:#52606b;--head:#17577e;--headtx:#fff;--line:#14212b;--sel:#d4e6f2;--good:#1d7a46;--goodbg:#dcefdf;--bad:#b3261e;--badbg:#f8dfdb;--soft:#efe5c9;--btn:#84b1cd;--btntx:#14212b;--shadow:#14212b;--mark:#ffe36b}
+:root,:root[data-theme="bluebook"]{--bg:#f6eec9;--grid:#eadfb0;--bar:#e8dbab;--card:#fdf7dd;--ink:#14212b;--mute:#52606b;--head:#17577e;--headtx:#fff;--line:#14212b;--sel:#d4e6f2;--good:#1d7a46;--goodbg:#dcefdf;--bad:#b3261e;--badbg:#f8dfdb;--soft:#f0e5bd;--btn:#84b1cd;--btntx:#14212b;--shadow:#14212b;--mark:#ffe36b}
 :root[data-theme="dark"]{--bg:#0e1319;--grid:#141b23;--bar:#151c24;--card:#19212b;--ink:#e6ecf2;--mute:#97a6b4;--head:#0d3c5c;--headtx:#eaf4fb;--line:#6f8296;--sel:#1f3b53;--good:#6fd69a;--goodbg:#163626;--bad:#ff8f84;--badbg:#3b1f1d;--soft:#222c38;--btn:#2f78a3;--btntx:#fff;--shadow:#000;--mark:#7a6a12}
 body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.7;min-height:100vh}
 .mono,button,.tag{font-family:"Space Mono","Courier New",monospace}
@@ -193,7 +193,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const L='ABCD',LV=['Easy','Medium','Hard'],GOAL={Easy:60,Medium:90,Hard:120};
 let META=null,QB={},DOMS=[],SKN={},SKD={},CACHE={};
 let cfg=Object.assign({sk:null,d:[...LV],n:10,src:'all',x:'all',hide:false,theme:'white',tshow:true,mode:'practice',pace:'std'},LS.get('cfg',{}));
-function satTheme(){let t='bluebook';try{t=localStorage.getItem('sat_theme')||'bluebook'}catch(e){}return({bluebook:'white',paper:'bluebook',dark:'dark'})[t]||'white'}
+function satTheme(){let t='paper';try{t=localStorage.getItem('sat_theme')||'paper'}catch(e){}return({bluebook:'white',paper:'bluebook',dark:'dark'})[t]||'white'}
 cfg.theme=satTheme();
 if(!['all','new','only'].includes(cfg.pp))cfg.pp='all';if(!['all','new','only'].includes(cfg.bt))cfg.bt='all';if(!['all','only','hide','added'].includes(cfg.x))cfg.x='all';
 let A=LS.get('att',[]),SS=LS.get('ses',[]),marks=LS.get('marks',[]);
@@ -260,7 +260,7 @@ function bar(){
   const th=`<div class="seg" role="group" aria-label="Theme">${[['white','BLUEBOOK'],['bluebook','PAPER'],['dark','DARK']].map(x=>`<button class="${cfg.theme===x[0]?'on':''}" data-a="theme" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
   if(view!=='quiz'){$('#top').innerHTML=`<div class="row"><a class="b" href="../index.html" style="text-decoration:none"><svg class="satlogo" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" style="vertical-align:middle;margin-right:6px"><rect width="64" height="64" rx="14" fill="#1b4fd8"/><text x="32" y="33" font-family="Arial,sans-serif" font-weight="800" font-size="21" text-anchor="middle" fill="#fff">SAT</text><path d="M16 46l9 8 23-14" fill="none" stroke="#ffd23f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>&#8592; HOME</a><span class="brand">MATH QUESTION BANK</span><button class="b ${view==='home'?'on':''}" data-a="home">PRACTICE</button><button class="b ${view==='mist'||view==='skp'?'on':''}" data-a="mist">MY MISTAKES</button><button class="b ${view==='prog'?'on':''}" data-a="prog">MY PROGRESS</button><span class="sp"></span><button class="b ${cfg.hide?'on':''}" data-a="hide"><span class="sq"></span>HIDE DIFFICULTY</button></div>`;return}
   const tst=testActive();
-  $('#top').innerHTML=`<div class="row"><button class="b" data-a="home">&#8592; EXIT</button><span class="brand">${tst?'MATH TEST':'MATH PRACTICE'}</span>${cfg.tshow?`<span class="box mono" id="tm">${tst&&testLimit?tm(Math.max(0,testLimit-secs)):tm(secs)}</span>`:''}<a class="b" href="https://www.desmos.com/calculator" target="_blank" rel="noopener" style="text-decoration:none">&#9638; CALCULATOR</a><button class="b" data-a="done">${tst?'SUBMIT TEST':'END SET'}</button><span class="sp"></span></div>`;
+  $('#top').innerHTML=`<div class="row"><button class="b" data-a="home">&#8592; EXIT</button><span class="brand">${tst?'MATH TEST':'MATH PRACTICE'}</span>${cfg.tshow?`<span class="box mono" id="tm">${tst&&testLimit?tm(Math.max(0,testLimit-secs)):tm(secs)}</span>`:''}<button class="b" data-a="calc">&#9638; CALCULATOR</button><button class="b" data-a="done">${tst?'SUBMIT TEST':'END SET'}</button><span class="sp"></span></div>`;
 }
 function render(){bar();const app=$('#app');({home,quiz,results,prog,mist,skp}[view])(app)}
 /* home */
@@ -360,6 +360,7 @@ function backupCard(){return`<div class="card" style="margin-top:22px"><div clas
 document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v,k=+t.dataset.k;
   if(a==='theme'){cfg.theme=v;document.documentElement.dataset.theme=v;saveCfg();return render()}
+  if(a==='calc'){if(window.__stCalc)window.__stCalc.toggle();return}
   if(a==='home'){if(view==='quiz')finish();view='home';return render()}
   if(a==='prog'||a==='mist'||a==='skp'){if(view==='quiz')finish();view=a;return render()}
   if(a==='hide'){cfg.hide=!cfg.hide;saveCfg();return render()}
@@ -401,6 +402,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='bfile'){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t),seen=new Set(A.map(a=>a[0]+'|'+a[3]));(o.att||[]).forEach(a=>{if(!seen.has(a[0]+'|'+a[3]))A.push(a)});A.sort((x,y)=>x[3]-y[3]);SS=SS.concat((o.ses||[]).filter(s=>!SS.some(z=>z.ts===s.ts)));marks=[...new Set([...marks,...(o.marks||[])])];LS.set('att',A);LS.set('ses',SS);LS.set('marks',marks);toast('Backup restored');render()}catch(x){toast('That file could not be read')}})}
 });
 document.addEventListener('keydown',e=>{if(view!=='quiz')return;if(e.target.id==='spr'&&e.key==='Enter'){e.preventDefault();return main()}if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;if(e.key==='Enter'){const q=qs[i],s=st[i];if(q&&s&&e.target.dataset.a==='pick'){}}});
+function bbPill(t){if(document.getElementById('bbback'))return;const a=document.createElement('a');a.id='bbback';a.href='../bluebook.html';a.textContent='\u2190 Bluebook tests';a.title=t||'Back to the Bluebook tests';a.style.cssText='position:fixed;top:8px;right:8px;z-index:9999;background:#17577e;color:#fff;border:2px solid #14212b;padding:6px 12px;font:700 12px/1.2 "Space Mono",Consolas,monospace;text-decoration:none;text-transform:uppercase;box-shadow:3px 3px 0 #14212b';document.body.appendChild(a)}
 (async function init(){
   $('#app').innerHTML='<div class="card"><div class="pc"><p>Loading the question bank...</p></div></div>';
   try{META=await (await fetch('meta.json')).json()}catch(e){$('#app').innerHTML='<div class="card"><div class="pc"><h3>Could not load the questions</h3><p>Check your internet and reload the page.</p></div></div>';return}
@@ -410,6 +412,7 @@ document.addEventListener('keydown',e=>{if(view!=='quiz')return;if(e.target.id==
   (function(){try{const h=location.hash.replace(/^#/,'');if(!h)return;const P=new URLSearchParams(h);
    if(P.get('q')){const x=QB[P.get('q')];if(x){begin([x],'practice')}else toast('That question ID is not in this bank')}
    else if(P.get('skills')){cfg.sk=P.get('skills').split(',').filter(k=>SKN[k]);cfg.src='all';saveCfg();render();toast('Skills chosen. Press the start button.')}
+   else if(P.get('t')){const list=P.get('t').split(',').map(id=>QB[id]).filter(Boolean),lim=+P.get('lim')||0;if(list.length){bbPill(P.get('title'));begin(list,'test').then(()=>{testLimit=lim;render();toast((P.get('title')||'Adaptive module')+': '+list.length+' questions')})}else toast('Could not find those questions')}
    history.replaceState(null,'',location.pathname)}catch(e){}})();
 })();
 
