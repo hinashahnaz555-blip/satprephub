@@ -1,0 +1,14 @@
+HOW TO UPDATE (5 minutes)
+1. Unzip this folder.
+2. Open your satprephub folder (the one GitHub Desktop uses).
+3. Copy everything from this zip into it. Say YES to "replace files":
+   accom.js                (NEW - the Accommodations panel: extra time, untimed, pause, hide clock, Listen)
+   bluebook.html, exams.html, papers.html   (replaced - use the extra time setting)
+   cbe/index.html, cbm/index.html           (replaced - use extra time; Listen button on text questions)
+   vocab/index.html        (replaced - 1 line added)
+   vocab/lib.js            (replaced)
+   vocab/lib/              (core.json = 2002 researched words, more.json, shakespeare.json, parts.json)
+   netlify/functions/ai.js (replaced - lookups give easy to hard examples)
+4. GitHub Desktop: write "Accommodations and vocab update" -> Commit to main -> Push origin.
+5. Wait about 1 minute, then press Ctrl+Shift+R on the site.
+Your notebook, words and keys are NOT touched.

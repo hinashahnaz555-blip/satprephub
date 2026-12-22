@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>English Question Bank</title><script>try{var t=localStorage.getItem('sat_theme')||'paper';document.documentElement.dataset.theme=({bluebook:'white',paper:'bluebook',dark:'dark'})[t]||'white'}catch(e){}</script>
+<title>English Question Bank</title><script src="../accom.js"></script>
+<script>try{var t=localStorage.getItem('sat_theme')||'paper';document.documentElement.dataset.theme=({bluebook:'white',paper:'bluebook',dark:'dark'})[t]||'white'}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%98%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -281,7 +282,7 @@ const tm=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const goalOf=q=>cfg.hide||testActive()?90:GOAL[q.d];
 const testActive=()=>sessMode==='test'&&!graded;
-const limitFor=n=>cfg.pace==='none'?0:Math.round(n*(cfg.pace==='relaxed'?106:71));
+const limitFor=n=>cfg.pace==='none'?0:ACC.t(Math.round(n*(cfg.pace==='relaxed'?106:71)));
 const clockText=()=>testActive()&&testLimit?tm(Math.max(0,testLimit-secs)):tm(secs);
 const kk=q=>q.k+'|'+q.sub;
 const cl=(e,sel)=>{const n=e.target;return n&&n.closest?n.closest(sel):null};

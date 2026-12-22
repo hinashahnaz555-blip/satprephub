@@ -1,0 +1,29 @@
+
+HOW TO UPDATE (5 minutes)
+1. Unzip this folder.
+2. Open your satprephub folder (the one GitHub Desktop uses).
+3. Copy everything from this zip into it. Say YES to "replace files":
+   accom.js                (REPLACED - new "Accommodations and Supports" panel like Bluebook)
+   bluebook.html           (REPLACED - Reading/Math extra time, Extra Breaks, Extended Breaks, Break button)
+   exams.html, papers.html (REPLACED - Reading and Math get their own extra time)
+   cbe/index.html, cbm/index.html (REPLACED - extra time; Listen button on text questions)
+   vocab/index.html        (1 line added)
+   vocab/lib.js
+   vocab/lib/              (core.json = 2002 researched words, more.json, shakespeare.json, parts.json)
+   netlify/functions/ai.js
+4. GitHub Desktop: write "Bluebook style accommodations" -> Commit to main -> Push origin.
+5. Wait about 1 minute, then press Ctrl+Shift+R on the site.
+Your notebook, words and keys are NOT touched.
+
+WHAT THE NEW ACCOMMODATIONS PANEL HAS (click the "Accommodations" badge at the bottom of any page)
+- Switch: "I will be testing with accommodations"
+- Reading: Extended Time  -> Up to Time and one-half (+50%) / Up to Double time (+100%) / More than double time (type your own number)
+- Math: Extended Time     -> same choices, set separately
+- Breaks: Extra Breaks (5 min extra break before Module 2 of each section), Extended Breaks (20 min break instead of 10),
+          Breaks as Needed (a Break button that stops the clock)
+- Other: Raised Line Drawings (high-contrast black and white pictures - a screen version only),
+         Text-to-Speech (a Listen button on text questions)
+- Hub extra: Hide the clock, and reading speed for Listen
+- Extra Breaks and Extended Breaks show on the Bluebook full test page.
+- Breaks as Needed shows a Break / Pause button in timed tests.
+- Listen only works on text questions. Bluebook and full exam questions are pictures, so Listen cannot read them.

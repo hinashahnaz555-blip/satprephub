@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="white"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Math Question Bank</title><script>try{var t=localStorage.getItem("sat_theme")||"paper";document.documentElement.dataset.theme=({bluebook:"white",paper:"bluebook",dark:"dark"})[t]||"white"}catch(e){}</script>
+<html lang="en" data-theme="white"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Math Question Bank</title><script src="../accom.js"></script>
+<script>try{var t=localStorage.getItem("sat_theme")||"paper";document.documentElement.dataset.theme=({bluebook:"white",paper:"bluebook",dark:"dark"})[t]||"white"}catch(e){}</script>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -250,7 +251,7 @@ async function begin(list,mode){
   try{await load(list)}catch(e){loading=false;return toast('Could not load the questions. Check your internet and try again.')}
   loading=false;
   qs=list;st=qs.map(()=>({sel:null,txt:'',chk:false,skip:false,rec:false,skrec:false,t:0,elim:[]}));
-  i=0;secs=0;saved=false;navOpen=false;view='quiz';sessMode=mode==='test'?'test':'practice';graded=false;testLimit=sessMode==='test'&&cfg.pace!=='none'?Math.round(qs.length*(cfg.pace==='relaxed'?135:95)):0;
+  i=0;secs=0;saved=false;navOpen=false;view='quiz';sessMode=mode==='test'?'test':'practice';graded=false;testLimit=sessMode==='test'&&cfg.pace!=='none'?ACC.t(Math.round(qs.length*(cfg.pace==='relaxed'?135:95))):0;
   clearInterval(tmr);tmr=setInterval(()=>{if(view!=='quiz')return;secs++;const a=$('#tm');if(a&&cfg.tshow)a.textContent=testActive()&&testLimit?tm(Math.max(0,testLimit-secs)):tm(secs);const s=st[i];if(s&&!s.chk){s.t++;const b=$('#qt');if(b)b.textContent=tm(s.t)}if(testActive()&&testLimit&&secs>=testLimit){toast('Time is up. Your test was submitted.');finish()}},1000);
   render();scrollTo(0,0);
 }

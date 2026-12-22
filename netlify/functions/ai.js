@@ -50,11 +50,11 @@ const COMPAT = {
 
 const LOOKUP_SCHEMA_TEXT = `Return ONLY valid JSON (no markdown) with exactly these keys:
 {"word": string (properly capitalized), "pos": string, "phonetic": string (IPA like "/ˈfiːzɪbəl/"),
- "examples": [ exactly 5 objects of the form {"en": string} ],
+ "examples": [ exactly 5 objects of the form {"en": string, "level": "easy"|"medium"|"hard"} ],
  "englishMeanings": [2 to 3 clear, precise English definitions],
  "urduMeanings": [1 or 2 short Urdu meanings in Nastaliq script, each with roman transliteration in parentheses, e.g. "ممکن (mumkin)"],
  "synonyms": [5 accurate synonyms], "antonyms": [5 accurate antonyms]}
-The 5 examples must be simple, clear, natural English sentences that show the word in different situations (no labels, no titles, no categories). Keep each sentence short and easy to understand.
+Examples 1 and 2 are "easy": short, simple everyday sentences. Examples 3 and 4 are "medium": SAT-style sentences of 15 to 22 words. Example 5 is "hard": a longer academic sentence in the style of an SAT reading passage that still makes the meaning guessable from context. Never put labels or titles inside the sentence text itself.
 Do NOT translate the example sentences into Urdu.`;
 
 const lookupPrompt = word => `Provide a vocabulary research analysis for the English word "${word}" for an SAT and IELTS student. Use simple English.\n${LOOKUP_SCHEMA_TEXT}`;
@@ -139,7 +139,7 @@ async function callClaude(task, prompt, ms) {
     const r = await timedFetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': keyOf('claude'), 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model, max_tokens: task === 'ping' ? 16 : task === 'lookup' ? 2000 : 4000, messages: [{ role: 'user', content: prompt }] }),
+      body: JSON.stringify({ model, max_tokens: task === 'ping' ? 16 : task === 'lookup' ? 2400 : 4000, messages: [{ role: 'user', content: prompt }] }),
     }, ms);
     if (!r.ok) { last = await readErr(r); if (modelProblem(last)) continue; throw last; }
     const j = await r.json();
@@ -169,7 +169,7 @@ function parseLookup(text) {
   const arr = x => (Array.isArray(x) ? x.map(String).filter(Boolean) : []);
   const out = {
     word: String(o.word || '').trim(), pos: String(o.pos || '').trim(), phonetic: String(o.phonetic || '').trim(),
-    examples: (Array.isArray(o.examples) ? o.examples : []).map(e => (typeof e === 'string' ? { context: '', en: e } : { context: '', en: String(e.en || '') })).filter(e => e.en).slice(0, 5),
+    examples: (Array.isArray(o.examples) ? o.examples : []).map((e, i) => { const dl = i < 2 ? 'easy' : (i < 4 ? 'medium' : 'hard'); const lv = (typeof e === 'object' && /^(easy|medium|hard)$/.test(String(e.level || ''))) ? String(e.level) : dl; return typeof e === 'string' ? { context: '', en: e, level: dl } : { context: '', en: String(e.en || ''), level: lv }; }).filter(e => e.en).slice(0, 5),
     englishMeanings: arr(o.englishMeanings).slice(0, 3),
     urduMeanings: arr(o.urduMeanings).slice(0, 2),
     synonyms: arr(o.synonyms).slice(0, 6), antonyms: arr(o.antonyms).slice(0, 6),
