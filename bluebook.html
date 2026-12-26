@@ -65,7 +65,7 @@ addEventListener('storage',syncTheme);addEventListener('focus',syncTheme);
 var $=function(s,r){return (r||document).querySelector(s)},app=$('#app');
 var MN={rw1:'Reading & Writing · Module 1',rw2:'Reading & Writing · Module 2',m1:'Math · Module 1',m2:'Math · Module 2'};
 var MS={rw1:'RW M1',rw2:'RW M2',m1:'Math M1',m2:'Math M2'};
-var MT0={rw1:32*60,rw2:32*60,m1:35*60,m2:35*60},MT={};['rw1','rw2','m1','m2'].forEach(function(k){Object.defineProperty(MT,k,{get:function(){return window.ACC?ACC.t(MT0[k]):MT0[k]}})});
+var MT0={rw1:32*60,rw2:32*60,m1:35*60,m2:35*60},MT={};['rw1','rw2','m1','m2'].forEach(function(k){Object.defineProperty(MT,k,{get:function(){return window.ACC?ACC.t(MT0[k],k.charAt(0)==='m'?'m':'r'):MT0[k]}})});
 var D=null,Q=[],QI={},FI={},EXP=null,CBA={},AD=null;
 var SK='satbb1',S={log:[],marks:{},tests:[]};
 try{var s0=JSON.parse(localStorage.getItem(SK)||'null');if(s0)S=Object.assign(S,s0)}catch(e){}
@@ -141,10 +141,22 @@ function startTest(ex,only,adapt){
   R={mode:'test',ex:ex,mods:mods,mi:0,ans:{},marks:{},cx:{},times:{},idx:0,start:Date.now(),left:{},done:{},partial:!!only&&only.length<4,qs:0,adapt:adapt||null};
   enterModule();
 }
+
+/* breaks: standard 10 min before Math, Extended Breaks makes it 20, Extra Breaks adds 5 min between the two modules of a section. Pause button = Breaks as Needed. */
+function brkLen(nm){var a=window.ACC?ACC.get():{};if(nm==='m1')return a.xb?1200:600;if((nm==='rw2'||nm==='m2')&&a.eb)return 300;return 0}
+function brk(nm){var n=brkLen(nm);if(!n)return '';var a=window.ACC?ACC.get():{},std=(nm==='m1'&&!a.xb);
+  return '<p class="tip">'+(nm==='m1'?'In the real test there is a break here':'Extra break between modules')+': <b id="brkt">'+fmt(n)+'</b>. '+(std?'Take a short one if you want.':'Your accommodation gives you this break.')+' You can start sooner if you are ready.</p>'}
+function brkRun(nm){var n=brkLen(nm);if(!n||!window.ACC||!(ACC.get().xb||ACC.get().eb))return;var e=Date.now()+n*1000;
+  R.bt=setInterval(function(){var l=Math.max(0,Math.ceil((e-Date.now())/1000)),t=$('#brkt');if(t)t.textContent=fmt(l);if(l<=0){clearInterval(R.bt);R.bt=null;var g=$('#go');if(g)g.textContent='Break is over. Start next module'}},500)}
+function pauseTest(){if(!R||R.mode!=='test'||R.pz)return;tick();if(R.timer){clearInterval(R.timer);R.timer=null}R.pz=Date.now();
+  var o=document.createElement('div');o.id='bkov';o.style.cssText='position:fixed;inset:0;background:#fafafa;z-index:9998;display:flex;align-items:center;justify-content:center;text-align:center;font:16px system-ui';
+  o.innerHTML='<div class="card" style="max-width:420px;padding:28px"><h3>On a break</h3><p>The clock is stopped. Questions are hidden. Press Resume when you are ready.</p><button class="btn p" id="bkr">Resume</button></div>';document.body.appendChild(o);
+  $('#bkr').onclick=function(){var gap=Date.now()-R.pz;R.t0+=gap;R.pz=0;R.qt=Date.now();o.remove();R.runTimer&&R.runTimer()}}
+document.addEventListener('click',function(e){var t=e.target;if(t&&t.id==='bkp')pauseTest()});
 function enterModule(){
   var m=R.mods[R.mi];R.list=R.ex.items[m].slice();prefetch(R.list);R.idx=0;R.left=MT[m];R.t0=Date.now();R.qt=Date.now();paint();
   if(R.timer)clearInterval(R.timer);
-  R.lim=MT[m];R.timer=setInterval(function(){var el=Date.now()-R.t0;if(!R.lim){var t0=$('#tm');if(t0)t0.textContent=fmt(Math.floor(el/1000));return}var left=R.lim-Math.floor(el/1000);var t=$('#tm');if(t){t.textContent=fmt(left);t.classList.toggle('low',left<300)}if(left<=0){clearInterval(R.timer);alert('Time is up for this module.');finishModule(true)}},500);
+  R.lim=MT[m];R.runTimer=function(){R.timer=setInterval(function(){var el=Date.now()-R.t0;if(!R.lim){var t0=$('#tm');if(t0)t0.textContent=fmt(Math.floor(el/1000));return}var left=R.lim-Math.floor(el/1000);var t=$('#tm');if(t){t.textContent=fmt(left);t.classList.toggle('low',left<300)}if(left<=0){clearInterval(R.timer);alert('Time is up for this module.');finishModule(true)}},500)};R.runTimer();
 }
 function startPractice(list,title){
   if(!list.length){alert('No questions match.');return}
@@ -156,7 +168,7 @@ function paint(){
   app.onchange=null;
   var id=R.list[R.idx],q=QI[id],test=R.mode==='test',chk=R.checked&&R.checked[id];
   var head=test?'<b>'+esc(R.ex.name)+' · '+MN[R.mods[R.mi]]+'</b>':'<b>'+esc(R.title)+'</b>';
-  var h='<div class="qh">'+head+'<span class="sp" style="flex:1"></span><span class="tm" id="tm">'+(test?fmt((R.lim?R.lim:0)-(R.lim?Math.floor((Date.now()-R.t0)/1000):-Math.floor((Date.now()-R.t0)/1000))):'0:00')+'</span></div>';
+  var h='<div class="qh">'+head+'<span class="sp" style="flex:1"></span>'+(test&&window.ACC&&ACC.get().pause?'<button class="btn s" id="bkp" type="button" style="margin-right:10px">&#9208; Break</button>':'')+'<span class="tm" id="tm">'+(test?fmt((R.lim?R.lim:0)-(R.lim?Math.floor((Date.now()-R.t0)/1000):-Math.floor((Date.now()-R.t0)/1000))):'0:00')+'</span></div>';
   h+='<div class="run"><div><div class="qh"><span class="qn">'+(R.idx+1)+'</span><span class="chip">'+esc(FI[q.f].short)+' · '+MS[q.mod]+' · Q'+q.n+'</span>'+(R.mode==='practice'&&q.dom?'<span class="chip">'+esc(q.dom)+'</span>':'')+(q.isnew?'<span class="chip wa">not in College Board banks</span>':'')+'<span style="flex:1"></span>'+(q.mod[0]==='m'?'<button class="btn s" data-st="calc">Calculator</button><button class="btn s" data-st="ref">Reference</button>':'')+'<button class="btn s" id="mk">'+(R.marks[id]?'Unmark':'Mark for review')+'</button></div>';
   h+='<div class="qbox"><img id="qimg" data-q="'+id+'" alt="Loading the question..." width="'+q.w+'" style="min-height:60px"></div>';
   if(isMC(q)){h+='<div class="opts">'+['A','B','C','D'].map(function(L){var c='opt';if(R.ans[id]===L)c+=' sel';if(R.cx[id+L])c+=' cx';if(chk){if(L===q.a)c+=' good';else if(R.ans[id]===L)c+=' bad'}return '<button class="'+c+'" data-o="'+L+'" '+(chk?'disabled':'')+'>'+L+'</button>'}).join('')+'<span class="tip">Right-click (or long-press) a letter to cross it out.</span></div>'}
@@ -187,8 +199,8 @@ function finishModule(force){
   if(R.timer){clearInterval(R.timer);R.timer=null}
   var m=R.mods[R.mi];R.done[m]=1;
   if(R.mi<R.mods.length-1){var nm=R.mods[R.mi+1];R.mi++;
-    app.innerHTML='<div class="card" style="max-width:560px;margin:40px auto;text-align:center"><h3>Module finished</h3><p>Next: <b>'+MN[nm]+'</b> ('+R.ex.items[nm].length+' questions, '+(MT[nm]?(Math.round(MT[nm]/6)/10)+' minutes':'no time limit')+').</p>'+(nm==='m1'?'<p class="tip">In the real test there is a 10 minute break here. Take a short one if you want.</p>':'')+'<button class="btn p" id="go">Start next module</button></div>';
-    $('#go').onclick=enterModule;return}
+    app.innerHTML='<div class="card" style="max-width:560px;margin:40px auto;text-align:center"><h3>Module finished</h3><p>Next: <b>'+MN[nm]+'</b> ('+R.ex.items[nm].length+' questions, '+(MT[nm]?(Math.round(MT[nm]/6)/10)+' minutes':'no time limit')+').</p>'+brk(nm)+'<button class="btn p" id="go">Start next module</button></div>';
+    $('#go').onclick=function(){if(R.bt){clearInterval(R.bt);R.bt=null}enterModule()};brkRun(nm);return}
   if(R.adapt){adaptDecide();return}
   // all done: score
   var tot=0,c=0,per={};R.mods.forEach(function(mm){per[mm]={c:0,n:0};R.ex.items[mm].forEach(function(x){per[mm].n++;tot++;var ok=okAns(QI[x],R.ans[x]);if(ok){per[mm].c++;c++}S.log.push({q:x,c:ok?1:0,s:Math.round(R.times[x]||0),t:Date.now(),m:'test',a:R.ans[x]||''})})});

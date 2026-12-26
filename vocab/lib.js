@@ -59,6 +59,7 @@
     '.lb-set{border:1px solid var(--border-color,#bbb);border-radius:10px;padding:12px;background:var(--surface-card)}' +
     '.lb-meter{height:7px;border-radius:6px;background:rgba(127,127,127,.25);overflow:hidden;margin:8px 0}' +
     '.lb-meter i{display:block;height:100%;background:var(--accent-green)}' +
+    '.lb-meter.two{position:relative}.lb-meter.two i{position:absolute;left:0;top:0}' +
     '.lb-opt{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 12px;border:1px solid var(--border-color,#bbb);border-radius:9px;background:var(--surface-card);color:var(--text-main,inherit);cursor:pointer;font-size:.95rem}' +
     '.lb-opt:hover{border-color:var(--accent-primary)}' +
     '.lb-opt.ok{border-color:var(--accent-green);background:rgba(40,160,80,.15)}.lb-opt.bad{border-color:var(--accent-red);background:rgba(200,50,50,.13)}' +
@@ -271,7 +272,7 @@
   }
 
   /* ---------- Learning Path ---------- */
-  var P = { pack: 'core', size: 10, screen: 'list', set: null, words: [], step: 0, qs: [], qi: 0, score: 0, wrong: [], flip: false, answered: false };
+  var P = { pack: 'core', size: (function () { try { var v = +localStorage.getItem('sathub_lpsize'); return [5, 10, 15, 20].indexOf(v) >= 0 ? v : 20; } catch (e) { return 20; } })(), screen: 'list', set: null, words: [], step: 0, qs: [], qi: 0, score: 0, wrong: [], flip: false, answered: false };
   function packData() { return LIB[P.pack]; }
   function setsOf(pack) {
     var d = LIB[pack]; if (!d) return [];
@@ -281,7 +282,7 @@
   }
   function setStats(s) {
     var inNb = 0, learned = 0;
-    s.words.forEach(function (w) { var x = status(w.word); if (x === 'notebook') inNb++; if (x === 'learned' || x === 'known') learned++; });
+    s.words.forEach(function (w) { var x = status(w.word); if (x === 'notebook' || x === 'learned') inNb++; if (x === 'learned') learned++; });
     return { inNb: inNb, learned: learned, total: s.words.length };
   }
   function renderPath() {
@@ -289,7 +290,11 @@
     if (P.screen !== 'list') return; /* never redraw in the middle of study or quiz */
     var d = LIB[P.pack];
     var h = '<div class="card"><h2 class="card-title">Learning Path</h2>' +
-      '<p style="color:var(--text-muted);margin-bottom:14px">Small steps so words really stay: <b>1) Study 10 words</b> &rarr; <b>2) Quiz</b> (meaning questions and fill-the-blank questions) &rarr; <b>3) Add them to your notebook</b> &rarr; <b>4) Mark learned</b> when you pass. Wrong answers come back in the Revision schedule.</p>' +
+      '<p style="color:var(--text-muted);margin-bottom:10px">One set a day. <b>1) Study</b> the words &rarr; <b>2) Quiz</b> &rarr; <b>3) Add them to My Notebook</b> &rarr; <b>4) In My Notebook, press Mark learned</b> only when you really remember a word. Wrong answers come back in the Revision schedule.</p>' +
+      '<details class="lb-how" style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:700">How the sets are ordered and how to remember the words</summary>' +
+      '<div class="lb-note" style="margin-top:8px"><b>Order:</b> the sets follow one fixed list. Set 1 is words 1 to ' + P.size + ', Set 2 is the next ' + P.size + ', and so on. The order never changes, so a set always has the same words. The first 400 words of SAT Core are the priority SAT words; the sets after them add more SAT words.<br><br>' +
+      '<b>What the numbers mean:</b> &quot;In notebook&quot; = words from this set that you sent to My Notebook. &quot;Learned&quot; = words that you marked Learned in My Notebook. A word can only be learned after it is in your notebook, so learned is never more than in notebook.<br><br>' +
+      '<b>How to remember (daily plan):</b> (1) Pick Set N and press Start. Say the meaning in your head before you press Show meaning. (2) Take the quiz. 80% passes the set. (3) Press Add all to My Notebook. (4) Next day, open Dashboard: <i>Revision due today</i> shows the words again after 1, 3, 7, 14 and 30 days. (5) When you can say the meaning and use the word in a sentence without looking, open My Notebook and press <b>Mark learned</b>. Words you have not marked keep coming back.</div></details>' +
       '<div class="lb-bar"><button class="lb-chip ' + (P.pack === 'core' ? 'on' : '') + '" data-pack="core">SAT Core</button><button class="lb-chip ' + (P.pack === 'shake' ? 'on' : '') + '" data-pack="shake">Shakespeare</button>' +
       '<span class="lb-sticky" style="margin-left:10px">Words per set:</span>' + [5, 10, 15, 20].map(function (n) { return '<button class="lb-chip ' + (P.size === n ? 'on' : '') + '" data-size="' + n + '">' + n + '</button>'; }).join('') + '</div>';
     if (!d) { h += '<p class="lb-sticky">Loading words...</p></div>'; box.innerHTML = h; load(P.pack, renderPath); return; }
@@ -302,9 +307,10 @@
       h += '<div class="lb-set" style="' + (isNext ? 'border-color:var(--accent-primary);box-shadow:0 0 0 2px var(--accent-primary) inset' : '') + '">' +
         '<b>Set ' + (k + 1) + '</b> ' + (done ? '<span class="lb-st learned">Passed ' + best.pct + '%</span>' : (isNext ? '<span class="lb-st notebook">Next</span>' : '')) +
         '<div class="lb-sticky" style="margin-top:4px">' + esc(s.words.slice(0, 3).map(function (w) { return w.word.split(' / ')[0]; }).join(', ')) + '...</div>' +
-        '<div class="lb-meter"><i style="width:' + Math.round(100 * x.learned / x.total) + '%"></i></div>' +
-        '<div class="lb-sticky">' + x.inNb + ' in notebook &middot; ' + x.learned + '/' + x.total + ' learned' + (best ? ' &middot; best ' + best.best + '%' : '') + '</div>' +
-        '<button class="btn" style="margin-top:8px;padding:6px 12px;font-size:.84rem" data-start="' + k + '">' + (done ? 'Practise again' : 'Start') + '</button></div>';
+        '<div class="lb-meter two" title="Light = in notebook, dark = learned"><i style="width:' + Math.round(100 * x.inNb / x.total) + '%;opacity:.45"></i><i style="width:' + Math.round(100 * x.learned / x.total) + '%"></i></div>' +
+        '<div class="lb-sticky">In notebook ' + x.inNb + '/' + x.total + ' &middot; Learned ' + x.learned + '/' + x.total + (best ? ' &middot; best ' + best.best + '%' : '') + '</div>' +
+        '<button class="btn" style="margin-top:8px;padding:6px 12px;font-size:.84rem" data-start="' + k + '">' + (done ? 'Practise again' : 'Start') + '</button>' +
+        (x.inNb < x.total ? ' <button class="btn btn-secondary" style="margin-top:8px;padding:6px 12px;font-size:.84rem" data-addset="' + k + '">Add ' + (x.total - x.inNb) + ' to notebook</button>' : '') + '</div>';
     });
     h += '</div><p class="lb-sticky" style="margin-top:14px">' + doneSets + ' of ' + sets.length + ' sets passed. Your <b>Next</b> step is highlighted.</p></div>';
     box.innerHTML = h;
@@ -393,9 +399,9 @@
     if (P.wrong.length) h += '<div class="lb-note"><b>Words to revise:</b> ' + P.wrong.map(esc).join(', ') + '</div>';
     h += '<h3 style="margin:16px 0 8px">What next?</h3><div style="display:flex;gap:10px;flex-wrap:wrap">' +
       (notIn ? '<button class="btn" data-addall="1">Add all ' + notIn + ' new words to My Notebook</button>' : '') +
-      (pass ? '<button class="btn" data-marklearned="1">Mark this set learned &#10003;</button>' : '<button class="btn" data-restudy="1">Study again</button>') +
+      (pass ? '' : '<button class="btn" data-restudy="1">Study again</button>') +
       '<button class="btn btn-secondary" data-retry="1">Retry quiz</button><button class="btn btn-secondary" data-exit="1">Back to sets</button></div>' +
-      '<p class="lb-sticky" style="margin-top:12px">Tip: &quot;Add all&quot; copies every meaning, Urdu, synonym and example into My Notebook. If you want to choose items yourself, use <b>+ Select for Notebook</b> in Step 1 or Back-page Research.</p></div>';
+      '<p class="lb-sticky" style="margin-top:12px">Next: press <b>Add all</b>. It copies every meaning, Urdu, synonym and example into My Notebook. Then, in <b>My Notebook</b>, press <b>Mark learned</b> on each word when you truly remember it. To choose items yourself, use <b>+ Select for Notebook</b> in Step 1.</p></div>';
     box.innerHTML = h; P.screen = 'result'; saveStorageQuiet();
   }
   function saveStorageQuiet() { /* save progress without redrawing the quiz */
@@ -418,9 +424,19 @@
     var h = '<div class="card"><h2 class="card-title">Quiz result: ' + pct + '%</h2><p style="font-size:1.05rem">' + P.score + ' of ' + P.qs.length + ' correct. ' + (pass ? '<b style="color:var(--accent-green)">Passed.</b>' : 'You need 80% to pass.') + '</p>';
     if (P.wrong.length) h += '<div class="lb-note"><b>Words to revise:</b> ' + P.wrong.map(esc).join(', ') + '</div>';
     h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">' + (notIn ? '<button class="btn" data-addall="1">Add all ' + notIn + ' new words to My Notebook</button>' : '<span class="lb-sticky">All words are in your notebook.</span>') +
-      (pass ? '<button class="btn" data-marklearned="1">Mark this set learned &#10003;</button>' : '<button class="btn" data-restudy="1">Study again</button>') +
+      (pass ? '' : '<button class="btn" data-restudy="1">Study again</button>') +
       '<button class="btn btn-secondary" data-retry="1">Retry quiz</button><button class="btn btn-secondary" data-exit="1">Back to sets</button></div></div>';
     box.innerHTML = h;
+  }
+  function addSet(k) {
+    var st = setsOf(P.pack)[k]; if (!st) return;
+    var n = 0;
+    st.words.forEach(function (w) {
+      if (nbIndex(w.word) >= 0) return;
+      appData.notebook.push({ word: w.word, pos: w.pos, examples: JSON.parse(JSON.stringify(w.examples || [])), englishMeanings: (w.englishMeanings || []).slice(), urduMeanings: (w.urduMeanings || []).slice(), synonyms: (w.synonyms || []).slice(), antonyms: (w.antonyms || []).slice(), dateAdded: new Date().toLocaleDateString(), addedOn: todayISO() });
+      n++;
+    });
+    saveStorage(); showToast(n ? n + ' words added to My Notebook.' : 'All words of this set are already in your notebook.'); renderPath();
   }
   function markSetLearned() {
     var n = 0, p = prog();
@@ -433,8 +449,9 @@
   function pathClick(e) {
     var t = e.target.closest('button'); if (!t) return;
     if (t.hasAttribute('data-pack')) { P.pack = t.getAttribute('data-pack'); P.screen = 'list'; renderPath(); return; }
-    if (t.hasAttribute('data-size')) { P.size = +t.getAttribute('data-size'); renderPath(); return; }
+    if (t.hasAttribute('data-size')) { P.size = +t.getAttribute('data-size'); try { localStorage.setItem('sathub_lpsize', String(P.size)); } catch (e) { } renderPath(); return; }
     if (t.hasAttribute('data-start')) { startSet(+t.getAttribute('data-start')); return; }
+    if (t.hasAttribute('data-addset')) { addSet(+t.getAttribute('data-addset')); return; }
     if (t.hasAttribute('data-exit')) { P.screen = 'list'; renderPath(); return; }
     if (t.hasAttribute('data-flip')) { P.flip = true; renderStudy(); return; }
     if (t.hasAttribute('data-next')) { P.step++; P.flip = false; renderStudy(); return; }

@@ -251,7 +251,7 @@ async function begin(list,mode){
   try{await load(list)}catch(e){loading=false;return toast('Could not load the questions. Check your internet and try again.')}
   loading=false;
   qs=list;st=qs.map(()=>({sel:null,txt:'',chk:false,skip:false,rec:false,skrec:false,t:0,elim:[]}));
-  i=0;secs=0;saved=false;navOpen=false;view='quiz';sessMode=mode==='test'?'test':'practice';graded=false;testLimit=sessMode==='test'&&cfg.pace!=='none'?ACC.t(Math.round(qs.length*(cfg.pace==='relaxed'?135:95))):0;
+  i=0;secs=0;saved=false;navOpen=false;view='quiz';sessMode=mode==='test'?'test':'practice';graded=false;testLimit=sessMode==='test'&&cfg.pace!=='none'?ACC.t(Math.round(qs.length*(cfg.pace==='relaxed'?135:95)),'m'):0;
   clearInterval(tmr);tmr=setInterval(()=>{if(view!=='quiz')return;secs++;const a=$('#tm');if(a&&cfg.tshow)a.textContent=testActive()&&testLimit?tm(Math.max(0,testLimit-secs)):tm(secs);const s=st[i];if(s&&!s.chk){s.t++;const b=$('#qt');if(b)b.textContent=tm(s.t)}if(testActive()&&testLimit&&secs>=testLimit){toast('Time is up. Your test was submitted.');finish()}},1000);
   render();scrollTo(0,0);
 }

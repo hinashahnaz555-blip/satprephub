@@ -150,10 +150,10 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const begin=(kind,title,mods,extra={})=>{R=Object.assign({id:uid(),kind,title,mods,mi:0,qi:0,a:{},chk:{},tm:{},fl:{},el:{},hl:{},ph:'q',st:Date.now(),u:Date.now()},extra);R.left=mods[0].lim||0;keep();show()};
 const keep=()=>{if(!R)return;R.u=Date.now();S.ses[R.id]=R;save('s_'+R.id)};
 const modsOf=(t,f)=>t.mods.filter(f||(()=>1)).map(m=>({s:m.s,m:m.m,ids:m.ids,lab:m.lab,lv:m.lv,v:m.v}));
-const startTest=(t,f,timed,skip)=>{let ms=modsOf(t,f);if(skip){const kn=known(gs());ms.forEach(m=>m.ids=m.ids.filter(i=>!kn(i)));ms=ms.filter(m=>m.ids.length)}ms.forEach(m=>{if(timed)m.lim=ACC.t(skip?m.ids.length*PACE[m.s]:LIM[m.s])});begin(timed?'test':'practice',t.name,ms,skip?{tid:t.id,sk:1}:{tid:t.id,adapt:t.adapt?1:0})};
+const startTest=(t,f,timed,skip)=>{let ms=modsOf(t,f);if(skip){const kn=known(gs());ms.forEach(m=>m.ids=m.ids.filter(i=>!kn(i)));ms=ms.filter(m=>m.ids.length)}ms.forEach(m=>{if(timed)m.lim=ACC.t(skip?m.ids.length*PACE[m.s]:LIM[m.s],m.s=='math'?'m':'r')});begin(timed?'test':'practice',t.name,ms,skip?{tid:t.id,sk:1}:{tid:t.id,adapt:t.adapt?1:0})};
 const knownIn=(t,f)=>{const kn=known(gs()),z=t.mods.filter(f||(()=>1)).flatMap(m=>m.ids),n=z.filter(kn).length;return n&&n<z.length?[n,z.length]:null};
 const skipBox=k=>k?`<label class="chk"><input type="checkbox" id="skp">Skip the ${k[0]} questions I already got right (${k[1]-k[0]} left)</label>`:'',skipOn=()=>!!$('#skp')?.checked;
-const startSet=(title,ids,timed,set)=>{const s=Q[ids[0]].s;begin(timed?'test':'practice',title,[{s:Q[ids[0]].s,ids,lab:title,lim:timed?ACC.t(ids.reduce((n,i)=>n+PACE[Q[i].s],0)):0}],{set})};
+const startSet=(title,ids,timed,set)=>{const s=Q[ids[0]].s;begin(timed?'test':'practice',title,[{s:Q[ids[0]].s,ids,lab:title,lim:timed?ACC.t(ids.reduce((n,i)=>n+PACE[Q[i].s],0),s=='math'?'m':'r'):0}],{set})};
 const logQ=id=>{const q=Q[id];if(q.void)return;const x={q:id,c:R.a[id]||'',k:right(q,R.a[id])?1:0,...(R.gu?.[id]?{g:1}:{}),s:Math.round(R.tm[id]||0),t:Date.now()+(logQ.n=(logQ.n||0)+1)%900,m:R.kind[0]};S.log.push(x);save('l'+day(x.t))};
 const score=(m,r=R)=>{const i=m.ids.filter(x=>!Q[x].void);return[i.filter(x=>right(Q[x],r.a[x])).length,i.length]};
 /* ---------- screens ---------- */
